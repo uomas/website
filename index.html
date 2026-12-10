@@ -44,6 +44,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 .menu{display:flex;margin-inline-start:auto;flex-wrap:wrap}
 .menu a{font:600 13px Raleway,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--h);padding:0 13px;line-height:75px}
 .menu a:hover,.menu a.on{color:var(--g)}
+.menu a.app-link{color:var(--g);font-weight:800}
 .lang{font:700 12px Raleway,sans-serif;text-transform:uppercase;border:2px solid var(--g);color:var(--h);background:none;border-radius:2px;padding:7px 12px;cursor:pointer;min-height:36px}
 .burger{display:none;background:none;border:0;font-size:24px;color:var(--h);width:44px;height:44px;cursor:pointer}
 @media(max-width:1000px){
@@ -64,6 +65,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
    <a href="#projects"><span class="en">Projects</span><span class="ar">مشاريعنا</span></a>
    <a href="#contact"><span class="en">Contacts</span><span class="ar">اتصل بنا</span></a>
    <a href="#careers"><span class="en">Careers</span><span class="ar">وظائف</span></a>
+   <a href="app/" class="app-link"><span class="en">Cost calculator</span><span class="ar">احسب تكلفتك</span></a>
   </nav>
   <button class="lang" id="lang" type="button">عربي</button>
   <button class="burger" id="burger" type="button" aria-label="Menu">&#9776;</button>
@@ -102,7 +104,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
  <div class="hero-content">
   <h1 class="hero-large-text"><span class="en">Welcome to <b>Uomas</b></span><span class="ar">مرحباً بكم في <b>يوماس</b></span></h1>
   <p class="hero-small-text"><span class="en">We offer a range of services including glass interfaces, doors, windows, partitions, handrails, pergolas, sunbreakers and kitchens.</span><span class="ar">نقدم مجموعة متكاملة من الخدمات: الواجهات الزجاجية، الأبواب والشبابيك، البارتشن، الهاندريل، البرجولات، السن بريكر والمطابخ.</span></p>
-  <div class="btns"><a href="#services" class="btn btn-primary"><span class="en">Our services</span><span class="ar">خدماتنا</span></a>
+  <div class="btns"><a href="app/" class="btn btn-primary"><span class="en">Calculate your cost</span><span class="ar">احسب تكلفة شبابيكك</span></a><a href="#services" class="btn btn-outline"><span class="en">Our services</span><span class="ar">خدماتنا</span></a>
   <a href="#contact" class="btn btn-outline"><span class="en">Request a quote</span><span class="ar">اطلب عرض سعر</span></a></div>
  </div>
  <div class="hero-strip"><div class="container"><span><i class="fa fa-calendar-check-o"></i><span class="en">Since 2007</span><span class="ar">منذ 2007</span></span><span><i class="fa fa-building-o"></i><span class="en">Facades &amp; curtain walls</span><span class="ar">واجهات وكيرتن وول</span></span><span><i class="fa fa-cogs"></i><span class="en">Own factory &amp; technical office</span><span class="ar">مصنع ومكتب فني</span></span><span><i class="fa fa-phone"></i><a class="num" href="tel:+201221983803">01221983803</a></span></div></div>
