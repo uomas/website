@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوماس — احسب تكلفة شبابيكك</title>
+<meta name="description" content="تطبيق يوماس للألومنيوم والزجاج: ارسم شبابيكك وأبوابك واعرف التكلفة المبدئية، واطلب رفع مقاسات أو صيانة.">
+<meta name="theme-color" content="#1d2422">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../img/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="يوماس">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#a6ce39;--g2:#8db62b;--deep:#1d2422;--deep2:#141918;--ink:#22282a;--mute:#6f7472;--line:#e4e7e2;--bg:#f4f6f2;--card:#fff;--warn:#c0392b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:15px/1.6 Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
+.top img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+.top .t{font-weight:700;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:6px 0 4px;line-height:1.3}
+h2{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--mute);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--g);color:#14200a;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.block{width:100%}
+.btn:focus-visible,.chip:focus-visible,.shape:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.home{display:grid;gap:12px}
+.hero{background:linear-gradient(160deg,var(--deep),#2e3d42);color:#fff;border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:26px}.hero p{color:#cfd7d2;margin:0 0 14px}
+.hero::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:140px;height:140px;border:10px solid var(--g);opacity:.25;transform:rotate(12deg)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:110px}
+.tile b{font-size:16px}.tile span{color:var(--mute);font-size:13px}
+.tile .ic{width:38px;height:38px;border-radius:10px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:600}
+.chip.on{border-color:var(--g);background:#f1f8e3}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.shape{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.shape:hover{border-color:var(--g)}
+.shape svg{width:100%;height:90px}
+.shape span{font-size:13px;font-weight:600;line-height:1.3}
+.items .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.items .it:last-child{border-bottom:0}
+.items .it svg{width:64px;height:54px}
+.items .it .nm{font-weight:700}.items .it .sz{color:var(--mute);font-size:13px}
+.items .it .pr{font-weight:700;font-size:13px;text-align:end;white-space:nowrap}
+.items .it .act{display:flex;gap:6px;margin-top:4px}
+.items .it .act button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 10px;cursor:pointer;font-size:13px;min-height:32px}
+.empty{color:var(--mute);text-align:center;padding:18px 6px}
+.sys{display:grid;gap:10px}
+.sopt{border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;text-align:start;display:grid;gap:4px}
+.sopt.on{border-color:var(--g);background:#f7fbef}
+.sopt .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sopt b{font-size:16px}
+.lvl{background:var(--deep);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
+.fit{background:#e5f3c8;color:#3c5a0d;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+.over{background:#fde6e3;color:#8e2a1e;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+.bars{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.bar{display:inline-flex;gap:2px;vertical-align:middle}.bar i{width:12px;height:6px;border-radius:2px;background:#dfe3dc}.bar i.f{background:var(--g2)}
+.glass{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gopt{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.gopt.on{border-color:var(--g);background:#f7fbef}
+.gopt small{color:var(--mute)}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.copt{border:2px solid var(--line);border-radius:12px;padding:6px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:1.2;text-align:center}
+.copt.on{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}
+.copt i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-weight:700;font-size:14px}
+.field input,.field select,.field textarea{border:1px solid #d3d8d1;border-radius:10px;padding:10px 12px;min-height:46px;background:#fff;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.total{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--deep);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.total.on{display:block}
+.total .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.total .v{flex:1}.total .v small{display:block;color:#b8c2bc;font-size:12px}.total .v b{font-size:18px;color:var(--g)}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.dlg.on{display:flex}
+.dlg .box{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.dlg .box svg{width:100%;height:150px;margin-bottom:6px}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps i{flex:1;height:5px;border-radius:3px;background:#dfe3dc}.steps i.on{background:var(--g)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gal figure{margin:0;background:#000;border-radius:12px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal figcaption{background:#fff;padding:6px 8px;font-size:12px}
+.note{background:#fff8e1;border:1px solid #f0dc9a;border-radius:10px;padding:10px;font-size:13px}
+.ok{background:#eef7e0;border:1px solid #cfe5a7;border-radius:12px;padding:14px}
+.err{color:var(--warn);font-weight:700;min-height:1.4em}
+/* the preliminary quotation */
+.quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:3px solid var(--g);padding-bottom:10px;margin-bottom:12px}
+.qhead img{height:58px}
+.qhead .ttl{text-align:end}.qhead .ttl b{font-size:20px;display:block}.qhead .ttl small{color:var(--mute)}
+.qt{width:100%;border-collapse:collapse;font-size:13px}
+.qt th,.qt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+.qt th{background:#f3f6ef;font-weight:700}
+.qt .n{text-align:end;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.qt tfoot td{font-weight:800;border-top:2px solid var(--ink)}
+.qmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;margin-bottom:10px}
+.qfoot{font-size:12px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.num{direction:ltr;unicode-bidi:isolate}
+.hidden{display:none!important}
+@media(max-width:420px){.two{grid-template-columns:1fr}.qmeta{grid-template-columns:1fr}}
+@media print{.top,.total,.noprint{display:none!important}body{background:#fff;padding:0}.quote{border:0;padding:0}.wrap{max-width:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button type="button" id="back" aria-label="رجوع" class="hidden">→</button>
+ <img src="../img/logo.png" alt="UOMAS">
+ <div class="t" id="ttl">يوماس للألومنيوم والزجاج</div>
+ <a href="https://www.uomas.app" aria-label="موقع يوماس" style="color:#fff;font-size:13px;text-decoration:none">الموقع</a>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="v-home" class="home">
+ <div class="hero">
+  <h1>اعرف تكلفة شبابيكك وأبوابك في دقيقتين</h1>
+  <p>ارسم الشبابيك من أشكال جاهزة، وحط ميزانيتك، واختار القطاع والزجاج واللون. هيطلعلك عرض سعر مبدئي على طول.</p>
+  <button class="btn" type="button" data-go="est">ابدأ احسب التكلفة</button>
+ </div>
+ <div class="tiles">
+  <button class="tile" type="button" data-go="measure"><span class="ic">📏</span><b>اطلب رفع مقاسات</b><span>فني يجيلك يقيس في الميعاد اللي يناسبك</span></button>
+  <button class="tile" type="button" data-go="maint"><span class="ic">🛠️</span><b>اطلب صيانة</b><span>شباك بيزيّق أو مش بيقفل أو زجاج مكسور</span></button>
+  <button class="tile" type="button" data-go="gallery"><span class="ic">🏢</span><b>شغلنا</b><span>صور من مشاريعنا</span></button>
+  <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>كلمنا واتساب</b><span class="num">0122 198 3803</span></a>
+ </div>
+ <p class="sub" id="pricesNote"></p>
+</section>
+
+<!-- ESTIMATOR -->
+<section id="v-est" class="hidden">
+ <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+
+ <div id="s1">
+  <h1>المكان إيه؟</h1>
+  <div class="chips" id="places"></div>
+  <h2>ضيف الشبابيك والأبواب</h2>
+  <p class="sub">دوس على الشكل، واكتب مقاسه التقريبي وعدده. المقاس مش لازم يكون مظبوط، الفني هيقيسه بعدين.</p>
+  <div class="shapes" id="shapes"></div>
+  <h2>اللي ضفته</h2>
+  <div class="card items" id="items"><div class="empty">لسه ماضفتش حاجة</div></div>
+  <button class="btn block" type="button" id="toS2">التالي: الميزانية والقطاع</button>
+ </div>
+
+ <div id="s2" class="hidden">
+  <h1>ميزانيتك والقطاع</h1>
+  <div class="field"><label for="budget">ميزانيتك التقريبية (جنيه) — اختياري</label><input id="budget" inputmode="numeric" placeholder="مثلاً 150000" dir="ltr"></div>
+  <p class="sub">رشحنالك أحسن قطاع يناسب ميزانيتك لكل نوع، وتقدر تغيّره.</p>
+  <div id="kinds"></div>
+  <button class="btn block" type="button" id="toS3">التالي: الزجاج واللون</button>
+ </div>
+
+ <div id="s3" class="hidden">
+  <h1>الزجاج واللون</h1>
+  <h2>نوع الزجاج</h2>
+  <div class="glass" id="glass"></div>
+  <h2>لون الألومنيوم</h2>
+  <div class="colors" id="colors"></div>
+  <button class="btn block" type="button" id="toS4" style="margin-top:14px">اطلع عرض السعر المبدئي</button>
+ </div>
+
+ <div id="s4" class="hidden">
+  <div class="quote" id="quote"></div>
+  <div class="noprint" style="display:grid;gap:10px;margin-top:12px">
+   <button class="btn block" type="button" data-go="measure">اطلب معاينة ورفع مقاسات</button>
+   <div class="two"><button class="btn ghost" type="button" id="print">اطبع / احفظ PDF</button><a class="btn ghost" id="shareWa" target="_blank" rel="noopener">ابعته واتساب</a></div>
+   <button class="btn ghost block" type="button" id="editMore">عدّل أو ضيف حاجة</button>
+  </div>
+ </div>
+</section>
+
+<!-- REQUEST (measure / maintenance) -->
+<section id="v-req" class="hidden">
+ <h1 id="reqTitle">اطلب رفع مقاسات</h1>
+ <p class="sub" id="reqSub"></p>
+ <form id="reqForm" class="card" novalidate>
+  <div class="field"><label for="rName">الاسم</label><input id="rName" autocomplete="name" required></div>
+  <div class="field"><label for="rPhone">رقم الموبايل</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="01xxxxxxxxx"></div>
+  <div class="field"><label for="rArea">المنطقة / العنوان</label><input id="rArea" placeholder="مثلاً: الشيخ زايد، الحي 8"></div>
+  <div class="two" id="dayBox">
+   <div class="field"><label for="rDay">اليوم اللي يناسبك</label><input id="rDay" type="date" dir="ltr"></div>
+   <div class="field"><label for="rSlot">الوقت</label><select id="rSlot"></select></div>
+  </div>
+  <div class="field"><label for="rNote" id="rNoteLbl">ملاحظات</label><textarea id="rNote" rows="3"></textarea></div>
+  <input type="text" id="rWeb" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+  <p class="note hidden" id="reqWithQuote">هيتبعت مع الطلب عرض السعر المبدئي اللي عملته (<span id="reqCount"></span>).</p>
+  <p class="err" id="reqErr" role="alert"></p>
+  <button class="btn block" type="submit" id="reqSend">ابعت الطلب</button>
+ </form>
+ <div class="ok hidden" id="reqOk"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="v-gallery" class="hidden">
+ <h1>شغلنا</h1>
+ <p class="sub">من مشاريع يوماس. وفيه أكتر على <a href="https://www.uomas.app/#projects">الموقع</a>.</p>
+ <div class="gal" id="gal"></div>
+</section>
+
+</main>
+
+<div class="total" id="total"><div class="in"><div class="v"><small>التكلفة المبدئية</small><b id="totalV">—</b></div><button class="btn" type="button" id="totalBtn">التالي</button></div></div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <div class="box">
+  <h2 id="dlgT" style="margin-top:0"></h2>
+  <div id="dlgPic"></div>
+  <div class="two">
+   <div class="field"><label for="dW">العرض (سم)</label><input id="dW" inputmode="decimal" dir="ltr"></div>
+   <div class="field"><label for="dH">الارتفاع (سم)</label><input id="dH" inputmode="decimal" dir="ltr"></div>
+  </div>
+  <div class="two">
+   <div class="field"><label for="dN">العدد</label><input id="dN" inputmode="numeric" dir="ltr" value="1"></div>
+   <div class="field"><label for="dRoom">فين؟ (اختياري)</label><input id="dRoom" placeholder="أوضة نوم، ريسبشن…"></div>
+  </div>
+  <p class="err" id="dErr"></p>
+  <div class="two"><button class="btn" type="button" id="dOk">ضيف</button><button class="btn ghost" type="button" id="dCancel">إلغاء</button></div>
+ </div>
+</div>
+
+<script>
+{
+const API = 'https://factory.uomas.app';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const KEY = 'uomas-app-v1';
+
+let C = null;              // the catalog from the factory
+let S = {place:'', items:[], budget:'', sys:{}, glass:null, color:null, quoteNo:''};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.items)) S = {...S, ...s}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- drawings of the ready shapes ----------
+function draw(id, w, h) {
+  const W = 120, H = Math.max(50, Math.min(110, 120 * (h || 100) / (w || 100)));
+  const f = 'fill="#dfeef5" stroke="#2b3134" stroke-width="2"';
+  const a = 'stroke="#5f8f12" stroke-width="2" fill="none"';
+  let g = `<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="2" fill="#fff" stroke="#2b3134" stroke-width="4"/>`;
+  const sash = (x, y, ww, hh) => `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" ${f}/>`;
+  const arrow = (x, y, dir) => `<path d="M${x-10*dir} ${y}h${20*dir}m-6 -5l6 5l-6 5" ${a}/>`;
+  const open = (x, y, ww, hh, side) => side === 'r'
+    ? `<path d="M${x} ${y}L${x+ww} ${y+hh/2}L${x} ${y+hh}" stroke="#5f8f12" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>`
+    : `<path d="M${x+ww} ${y}L${x} ${y+hh/2}L${x+ww} ${y+hh}" stroke="#5f8f12" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>`;
+  const i = 8;
+  if (id === 'slide2' || id === 'slide3' || id === 'dslide') {
+    const n = id === 'slide3' ? 3 : 2, sw = (W - 2*i) / n;
+    for (let k = 0; k < n; k++) g += sash(i + k*sw, i, sw + (k < n-1 ? 4 : 0), H - 2*i) + arrow(i + k*sw + sw/2, H/2, k % 2 ? -1 : 1);
+    if (id === 'dslide') g += `<line x1="${W/2-12}" y1="${H-14}" x2="${W/2+12}" y2="${H-14}" stroke="#2b3134" stroke-width="2"/>`;
+  } else if (id === 'slide2f') {
+    const top = (H - 2*i) * .35;
+    g += sash(i, i, W - 2*i, top);
+    const sw = (W - 2*i) / 2;
+    for (let k = 0; k < 2; k++) g += sash(i + k*sw, i + top + 4, sw + (k ? 0 : 4), H - 2*i - top - 4) + arrow(i + k*sw + sw/2, i + top + (H - 2*i - top)/2, k ? -1 : 1);
+  } else if (id === 'hinge1' || id === 'door1') {
+    g += sash(i, i, W - 2*i, H - 2*i) + open(i, i, W - 2*i, H - 2*i, 'r');
+  } else if (id === 'hinge2' || id === 'door2') {
+    const sw = (W - 2*i) / 2;
+    g += sash(i, i, sw, H - 2*i) + sash(i + sw, i, sw, H - 2*i) + open(i, i, sw, H - 2*i, 'l') + open(i + sw, i, sw, H - 2*i, 'r');
+  } else if (id === 'tilt') {
+    g += sash(i, i, W - 2*i, H - 2*i) + `<path d="M${i} ${H-i}L${W/2} ${i}L${W-i} ${H-i}" stroke="#5f8f12" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>`;
+  } else if (id === 'fixed') {
+    g += sash(i, i, W - 2*i, H - 2*i) + `<path d="M${i+10} ${H-i-10}L${i+30} ${i+10}" stroke="#fff" stroke-width="4"/>`;
+  } else if (id === 'facade') {
+    g += sash(i, i, W - 2*i, H - 2*i);
+    for (let k = 1; k < 4; k++) g += `<line x1="${i + k*(W-2*i)/4}" y1="${i}" x2="${i + k*(W-2*i)/4}" y2="${H-i}" stroke="#2b3134" stroke-width="3"/>`;
+    g += `<line x1="${i}" y1="${H/2}" x2="${W-i}" y2="${H/2}" stroke="#2b3134" stroke-width="3"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`;
+}
+
+// ---------- prices ----------
+const shapeOf = (id) => C.shapes.find((s) => s.id === id);
+const sysById = (id) => C.systems.find((s) => s.id === +id);
+const num = (v) => { const n = parseFloat(String(v ?? '').replace(/,/g, '')); return isFinite(n) ? n : null; };
+const m2 = (it) => it.w * it.h / 10000 * it.count;
+function extra() {
+  let e = 0;
+  const g = C.glass.find((x) => x.id === S.glass); if (g) e += num(g.extra_m2) || 0;
+  const c = C.colors.find((x) => x.id === S.color); if (c) e += num(c.extra_m2) || 0;
+  return e;
+}
+function fits(s, kind) {
+  if (!s.kinds.includes(kind)) return false;
+  const mw = num(s.max_w_cm), mh = num(s.max_h_cm);
+  return S.items.filter((it) => shapeOf(it.shape).kind === kind).every((it) => (!mw || it.w <= mw) && (!mh || it.h <= mh));
+}
+function priced(s) { return num(s.price_min_m2) != null || num(s.price_max_m2) != null; }
+function range(s) { const lo = num(s.price_min_m2), hi = num(s.price_max_m2); return [lo ?? hi, hi ?? lo]; }
+function kindArea(kind) { return S.items.filter((it) => shapeOf(it.shape).kind === kind).reduce((a, it) => a + m2(it), 0); }
+function lineRange(it) {
+  const s = sysById(S.sys[shapeOf(it.shape).kind]);
+  if (!s || !priced(s)) return null;
+  const [lo, hi] = range(s), e = extra(), a = m2(it);
+  return [a * (lo + e), a * (hi + e)];
+}
+function totals() {
+  let lo = 0, hi = 0, any = false, missing = false;
+  for (const it of S.items) { const r = lineRange(it); if (r) { lo += r[0]; hi += r[1]; any = true; } else missing = true; }
+  return {lo, hi, any, missing};
+}
+// the best system for each kind: the dearest one whose whole kind fits the budget share, else the cheapest
+function suggest() {
+  const kinds = [...new Set(S.items.map((it) => shapeOf(it.shape).kind))];
+  const budget = num(S.budget);
+  const area = S.items.reduce((a, it) => a + m2(it), 0) || 1;
+  for (const k of kinds) {
+    const opts = C.systems.filter((s) => fits(s, k));
+    if (!opts.length) { delete S.sys[k]; continue; }
+    if (S.sys[k] && opts.some((s) => s.id === +S.sys[k]) && S.sysPicked && S.sysPicked[k]) continue;
+    const pr = opts.filter(priced).sort((a, b) => range(a)[1] - range(b)[1]);
+    if (!pr.length) { S.sys[k] = opts[0].id; continue; }
+    let pick = pr[0];
+    if (budget) {
+      const share = budget * kindArea(k) / area;
+      for (const s of pr) if (kindArea(k) * range(s)[1] <= share) pick = s;
+    } else pick = pr[Math.floor((pr.length - 1) / 2)];
+    S.sys[k] = pick.id;
+  }
+}
+
+// ---------- views ----------
+let view = 'home', step = 1;
+function show(v) {
+  view = v;
+  for (const id of ['home', 'est', 'req', 'gallery']) $('v-' + id).classList.toggle('hidden', id !== v && !(v === 'measure' || v === 'maint') || (id === 'req' && v !== 'measure' && v !== 'maint'));
+  $('v-req').classList.toggle('hidden', !(v === 'measure' || v === 'maint'));
+  $('v-est').classList.toggle('hidden', v !== 'est');
+  $('v-home').classList.toggle('hidden', v !== 'home');
+  $('v-gallery').classList.toggle('hidden', v !== 'gallery');
+  $('back').classList.toggle('hidden', v === 'home');
+  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا'}[v];
+  if (v === 'est') goStep(step);
+  if (v === 'measure' || v === 'maint') setupReq(v);
+  if (v === 'gallery') loadGallery();
+  renderTotal();
+  scrollTo(0, 0);
+  try { history.replaceState(null, '', v === 'home' ? location.pathname : '#' + v); } catch (e) {}
+}
+function goStep(n) {
+  step = n;
+  for (let k = 1; k <= 4; k++) $('s' + k).classList.toggle('hidden', k !== n);
+  [...$('steps').children].forEach((el, k) => el.classList.toggle('on', k < n));
+  if (n === 2) { suggest(); renderKinds(); }
+  if (n === 3) renderOptions();
+  if (n === 4) renderQuote();
+  renderTotal();
+  scrollTo(0, 0);
+}
+$('back').onclick = () => {
+  if (view === 'est' && step > 1) goStep(step - 1);
+  else show('home');
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); show(b.dataset.go); } });
+
+function renderTotal() {
+  const bar = $('total');
+  const on = view === 'est' && S.items.length > 0 && step < 4;
+  bar.classList.toggle('on', on);
+  if (!on) return;
+  const t = totals();
+  $('totalV').textContent = t.any ? `${fmt(t.lo)} – ${fmt(t.hi)} جنيه${t.missing ? ' +' : ''}` : 'السعر بعد المعاينة';
+  $('totalBtn').textContent = step === 3 ? 'عرض السعر' : 'التالي';
+}
+$('totalBtn').onclick = () => goStep(Math.min(4, step + 1));
+
+// step 1
+function renderPlaces() {
+  $('places').innerHTML = Object.entries(C.places).map(([k, v]) => `<button type="button" class="chip${S.place === k ? ' on' : ''}" data-p="${k}">${esc(v)}</button>`).join('');
+}
+$('places').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; S.place = b.dataset.p; save(); renderPlaces(); };
+function renderShapes() {
+  $('shapes').innerHTML = C.shapes.filter((s) => C.systems.some((x) => x.kinds.includes(s.kind)) || !C.systems.length)
+    .map((s) => `<button type="button" class="shape" data-s="${s.id}">${draw(s.id, s.w, s.h)}<span>${esc(s.ar)}</span></button>`).join('');
+}
+let editing = -1, dlgShape = null;
+$('shapes').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) openDlg(b.dataset.s, -1); };
+function openDlg(sid, idx) {
+  const s = shapeOf(sid); dlgShape = sid; editing = idx;
+  const it = idx >= 0 ? S.items[idx] : {w: s.w, h: s.h, count: 1, room: ''};
+  $('dlgT').textContent = s.ar; $('dlgPic').innerHTML = draw(sid, it.w, it.h);
+  $('dW').value = it.w; $('dH').value = it.h; $('dN').value = it.count; $('dRoom').value = it.room || '';
+  $('dOk').textContent = idx >= 0 ? 'احفظ' : 'ضيف'; $('dErr').textContent = '';
+  $('dlg').classList.add('on'); $('dW').focus();
+}
+const closeDlg = () => $('dlg').classList.remove('on');
+$('dCancel').onclick = closeDlg;
+$('dlg').onclick = (e) => { if (e.target === $('dlg')) closeDlg(); };
+['dW', 'dH'].forEach((id) => $(id).oninput = () => { $('dlgPic').innerHTML = draw(dlgShape, num($('dW').value) || 100, num($('dH').value) || 100); });
+$('dOk').onclick = () => {
+  const w = num($('dW').value), h = num($('dH').value), n = parseInt($('dN').value, 10);
+  if (!w || !h || w < 20 || h < 20 || w > 3000 || h > 2000) { $('dErr').textContent = 'اكتب العرض والارتفاع بالسنتي (مثلاً 150 و 120).'; return; }
+  if (!n || n < 1 || n > 500) { $('dErr').textContent = 'العدد من 1 لحد 500.'; return; }
+  const it = {shape: dlgShape, w, h, count: n, room: $('dRoom').value.trim().slice(0, 40)};
+  if (editing >= 0) S.items[editing] = it; else S.items.push(it);
+  S.quoteNo = ''; suggest(); save(); closeDlg(); renderItems(); renderTotal();
+};
+function renderItems() {
+  if (!S.items.length) { $('items').innerHTML = '<div class="empty">لسه ماضفتش حاجة</div>'; return; }
+  $('items').innerHTML = S.items.map((it, k) => {
+    const s = shapeOf(it.shape), r = lineRange(it);
+    return `<div class="it">${draw(it.shape, it.w, it.h)}<div><div class="nm">${esc(s.ar)}${it.room ? ' · ' + esc(it.room) : ''}</div><div class="sz"><span class="num">${it.w} × ${it.h}</span> سم · العدد ${it.count}</div><div class="act"><button type="button" data-e="${k}">عدّل</button><button type="button" data-d="${k}">امسح</button></div></div><div class="pr">${r ? `<span class="num">${fmt(r[0])} – ${fmt(r[1])}</span>` : ''}</div></div>`;
+  }).join('');
+}
+$('items').onclick = (e) => {
+  const ed = e.target.closest('[data-e]'), del = e.target.closest('[data-d]');
+  if (ed) openDlg(S.items[+ed.dataset.e].shape, +ed.dataset.e);
+  if (del) { S.items.splice(+del.dataset.d, 1); S.quoteNo = ''; suggest(); save(); renderItems(); renderTotal(); }
+};
+$('toS2').onclick = () => { if (!S.items.length) { alertIn('items', 'ضيف شباك أو باب الأول.'); return; } goStep(2); };
+function alertIn(id, msg) { $(id).insertAdjacentHTML('afterbegin', `<p class="err">${esc(msg)}</p>`); }
+
+// step 2
+$('budget').value = S.budget || '';
+$('budget').oninput = () => { S.budget = $('budget').value.replace(/[^\d]/g, ''); S.sysPicked = {}; suggest(); save(); renderKinds(); renderTotal(); };
+const bar = (v) => `<span class="bar">${[1,2,3,4,5].map((k) => `<i class="${k <= v ? 'f' : ''}"></i>`).join('')}</span>`;
+function renderKinds() {
+  const kinds = [...new Set(S.items.map((it) => shapeOf(it.shape).kind))];
+  const budget = num(S.budget), area = S.items.reduce((a, it) => a + m2(it), 0) || 1;
+  $('kinds').innerHTML = kinds.map((k) => {
+    const opts = C.systems.filter((s) => fits(s, k));
+    const a = kindArea(k);
+    const list = opts.length ? opts.map((s) => {
+      const [lo, hi] = range(s);
+      const fitTag = budget && priced(s) ? (a * hi <= budget * a / area ? '<span class="fit">في حدود ميزانيتك</span>' : '<span class="over">أعلى من ميزانيتك</span>') : '';
+      return `<button type="button" class="sopt${+S.sys[k] === s.id ? ' on' : ''}" data-k="${k}" data-sid="${s.id}">
+        <div class="row"><b dir="auto">${esc(s.title)}</b>${s.level ? `<span class="lvl">${esc(s.level)}</span>` : ''}</div>
+        ${s.blurb ? `<div>${esc(s.blurb)}</div>` : ''}
+        <div class="bars">${s.sound ? `<span>عزل الصوت ${bar(s.sound)}</span>` : ''}${s.strength ? `<span>التحمل ${bar(s.strength)}</span>` : ''}</div>
+        <div class="row"><span>${priced(s) ? `المتر من <span class="num">${fmt(lo)}</span> لحد <span class="num">${fmt(hi)}</span> جنيه` : 'السعر بعد المعاينة'}</span>${fitTag}</div>
+      </button>`;
+    }).join('') : '<div class="note">مفيش قطاع متاح للمقاسات دي في التطبيق. اطلب معاينة والفني هيقولك المناسب.</div>';
+    return `<div class="card"><h2 style="margin-top:0">${esc(C.kinds[k] || k)} <small class="sub">(${a.toFixed(1)} م²)</small></h2><div class="sys">${list}</div></div>`;
+  }).join('');
+}
+$('kinds').onclick = (e) => { const b = e.target.closest('[data-sid]'); if (!b) return; S.sys[b.dataset.k] = +b.dataset.sid; S.sysPicked = {...(S.sysPicked || {}), [b.dataset.k]: 1}; S.quoteNo = ''; save(); renderKinds(); renderItems(); renderTotal(); };
+$('toS3').onclick = () => goStep(3);
+
+// step 3
+function renderOptions() {
+  if (S.glass == null && C.glass.length) S.glass = C.glass[0].id;
+  if (S.color == null && C.colors.length) S.color = C.colors[0].id;
+  $('glass').innerHTML = C.glass.map((g) => `<button type="button" class="gopt${S.glass === g.id ? ' on' : ''}" data-g="${g.id}"><b>${esc(g.name)}</b>${g.blurb ? `<small>${esc(g.blurb)}</small>` : ''}${num(g.extra_m2) ? `<small>+ <span class="num">${fmt(num(g.extra_m2))}</span> جنيه للمتر</small>` : ''}</button>`).join('') || '<div class="note">الزجاج هيتحدد مع الفني.</div>';
+  $('colors').innerHTML = C.colors.map((c) => `<button type="button" class="copt${S.color === c.id ? ' on' : ''}" data-c="${c.id}" title="${esc(c.code)}"><i data-hex="${esc(c.hex)}"></i>${esc(c.name)}${num(c.extra_m2) ? `<small>+${fmt(num(c.extra_m2))}</small>` : ''}</button>`).join('');
+  $('colors').querySelectorAll('[data-hex]').forEach((el) => { el.style.background = /^#[0-9a-f]{3,8}$/i.test(el.dataset.hex) ? el.dataset.hex : '#ccc'; });
+}
+$('glass').onclick = (e) => { const b = e.target.closest('[data-g]'); if (!b) return; S.glass = +b.dataset.g; S.quoteNo = ''; save(); renderOptions(); renderTotal(); };
+$('colors').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; S.color = +b.dataset.c; S.quoteNo = ''; save(); renderOptions(); renderTotal(); };
+$('toS4').onclick = () => goStep(4);
+
+// step 4: the preliminary quotation
+function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function quoteText() {
+  const t = totals();
+  const lines = S.items.map((it) => { const s = shapeOf(it.shape), sy = sysById(S.sys[s.kind]), r = lineRange(it);
+    return `• ${s.ar} ${it.w}×${it.h} سم × ${it.count}${sy ? ' — ' + sy.title : ''}${r ? ` — ${fmt(r[0])}–${fmt(r[1])} ج` : ''}`; });
+  const g = C.glass.find((x) => x.id === S.glass), c = C.colors.find((x) => x.id === S.color);
+  return `عرض سعر مبدئي — يوماس\n${lines.join('\n')}\n${g ? 'الزجاج: ' + g.name + '\n' : ''}${c ? 'اللون: ' + c.name + ' (' + c.code + ')\n' : ''}${t.any ? `الإجمالي المبدئي: ${fmt(t.lo)} – ${fmt(t.hi)} جنيه` : 'السعر بعد المعاينة'}\n(السعر النهائي بعد المعاينة ورفع المقاسات)`;
+}
+function renderQuote() {
+  const t = totals(), g = C.glass.find((x) => x.id === S.glass), c = C.colors.find((x) => x.id === S.color);
+  const rows = S.items.map((it, k) => { const s = shapeOf(it.shape), sy = sysById(S.sys[s.kind]), r = lineRange(it);
+    return `<tr><td>${k + 1}</td><td>${esc(s.ar)}${it.room ? `<br><small>${esc(it.room)}</small>` : ''}<br><small dir="auto">${esc(sy ? sy.title : '—')}</small></td><td class="n">${it.w} × ${it.h}</td><td class="n">${it.count}</td><td class="n">${m2(it).toFixed(2)}</td><td class="n">${r ? `${fmt(r[0])} – ${fmt(r[1])}` : 'بعد المعاينة'}</td></tr>`; }).join('');
+  const area = S.items.reduce((a, it) => a + m2(it), 0);
+  $('quote').innerHTML = `
+    <div class="qhead"><img src="../img/logo.png" alt="UOMAS"><div class="ttl"><b>عرض سعر مبدئي</b><small>${S.quoteNo ? 'رقم الطلب #' + esc(S.quoteNo) + ' · ' : ''}<span class="num">${today()}</span></small></div></div>
+    <div class="qmeta"><div>المكان: <b>${esc(C.places[S.place] || '—')}</b></div><div>الزجاج: <b>${esc(g ? g.name : '—')}</b></div><div>اللون: <b>${esc(c ? c.name + ' ' + c.code : '—')}</b></div><div>المساحة: <b class="num">${area.toFixed(2)} م²</b></div></div>
+    <table class="qt"><thead><tr><th>#</th><th>البند</th><th class="n">المقاس (سم)</th><th class="n">العدد</th><th class="n">م²</th><th class="n">مبدئي (جنيه)</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="5">الإجمالي المبدئي</td><td class="n">${t.any ? `${fmt(t.lo)} – ${fmt(t.hi)}${t.missing ? ' +' : ''}` : 'بعد المعاينة'}</td></tr></tfoot></table>
+    <div class="qfoot">• ده سعر <b>مبدئي</b> من أسعار يوماس${C.prices_updated ? ` (محدثة <span class="num">${esc(C.prices_updated)}</span>)` : ''}، والسعر النهائي بيتحدد بعد المعاينة ورفع المقاسات في الموقع.<br>• الأسعار شاملة الألومنيوم بالدهان والزجاج والإكسسوار والتركيب، إلا لو اتقال غير كده في المعاينة.<br>• يوماس للألومنيوم والزجاج والواجهات · كمبوند الخمائل، عمارة 134، الشيخ زايد · <span class="num">01221983803</span> · info@uomas.app</div>`;
+  $('shareWa').href = 'https://wa.me/201221983803?text=' + encodeURIComponent(quoteText());
+}
+$('print').onclick = () => { try { window.print(); } catch (e) {} };
+$('editMore').onclick = () => goStep(1);
+
+// ---------- requests ----------
+let reqKind = 'measure';
+function setupReq(v) {
+  reqKind = v === 'maint' ? 'maintenance' : 'measure';
+  $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : 'اطلب معاينة ورفع مقاسات';
+  $('reqSub').textContent = v === 'maint' ? 'اكتب المشكلة باختصار، وهنكلمك نحدد ميعاد. لو عندك صورة للمشكلة ابعتها على الواتساب بعد ما تبعت الطلب.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
+  $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : 'ملاحظات (اختياري)';
+  $('rSlot').innerHTML = Object.entries(C ? C.slots : {}).map(([k, x]) => `<option value="${k}">${esc(x)}</option>`).join('');
+  const d = new Date(); d.setDate(d.getDate() + 1); $('rDay').min = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const withQ = reqKind === 'measure' && S.items.length;
+  $('reqWithQuote').classList.toggle('hidden', !withQ);
+  $('reqCount').textContent = `${S.items.length} بند`;
+  $('reqForm').classList.remove('hidden'); $('reqOk').classList.add('hidden'); $('reqErr').textContent = '';
+  try { const p = JSON.parse(localStorage.getItem(KEY + '-me') || '{}'); if (p.name) $('rName').value = p.name; if (p.phone) $('rPhone').value = p.phone; if (p.area) $('rArea').value = p.area; } catch (e) {}
+}
+$('reqForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('rName').value.trim(), phone = $('rPhone').value.replace(/[^\d+]/g, '');
+  if (!name || phone.length < 8) { $('reqErr').textContent = 'اكتب اسمك ورقم موبايلك عشان نكلمك.'; return; }
+  try { localStorage.setItem(KEY + '-me', JSON.stringify({name, phone, area: $('rArea').value.trim()})); } catch (er) {}
+  const body = {kind: reqKind, name, phone, area: $('rArea').value.trim(), place: S.place, day: $('rDay').value, slot: $('rSlot').value,
+    note: $('rNote').value.trim(), website: $('rWeb').value,
+    items: reqKind === 'measure' ? S.items.map(({shape, w, h, count}) => ({shape, w, h, count})) : [],
+    systems: reqKind === 'measure' ? S.sys : {}, glass: reqKind === 'measure' ? S.glass : null, color: reqKind === 'measure' ? S.color : null,
+    budget: S.budget};
+  $('reqSend').disabled = true; $('reqErr').textContent = '';
+  try {
+    const r = await fetch(API + '/api/public/app-request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'x');
+    if (reqKind === 'measure') { S.quoteNo = String(j.ref); save(); }
+    $('reqForm').classList.add('hidden');
+    $('reqOk').classList.remove('hidden');
+    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>هنكلمك على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">ابعت صورة المشكلة واتساب</a>` : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
+    if (reqKind === 'measure' && S.items.length) step = 4;
+  } catch (er) {
+    $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
+  } finally { $('reqSend').disabled = false; }
+};
+
+// ---------- gallery ----------
+let galDone = false;
+async function loadGallery() {
+  if (galDone) return;
+  let list = [];
+  try { list = await (await fetch('../gallery.json', {cache: 'no-cache'})).json(); } catch (e) {}
+  if (!Array.isArray(list) || !list.length) list = [['raya-day', 'مصنع راية'], ['jumeirah-2', 'مقر جميرا'], ['louver-1', 'مدارس نفرتاري'], ['round-cw', 'كيرتن وول دائري']].map(([f, c]) => ({src: '../img/' + f + '.jpg', caption: c}));
+  $('gal').innerHTML = list.map((p) => `<figure><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+  galDone = true;
+}
+
+// ---------- start ----------
+async function boot() {
+  try {
+    const r = await fetch(API + '/api/public/app-catalog');
+    C = await r.json();
+  } catch (e) {
+    C = null;
+  }
+  if (!C) {
+    $('v-home').insertAdjacentHTML('beforeend', '<div class="note">الأسعار مش متاحة دلوقتي. تقدر تطلب معاينة أو تكلمنا واتساب.</div>');
+    C = {shapes: [], systems: [], glass: [], colors: [], kinds: {}, places: {}, slots: {morning: 'الصبح', noon: 'الضهر', evening: 'بالليل'}, prices_updated: ''};
+  }
+  if (C.prices_updated) $('pricesNote').textContent = `الأسعار محدثة ${C.prices_updated}. السعر النهائي بعد المعاينة.`;
+  // drop what the factory no longer shows
+  S.items = S.items.filter((it) => C.shapes.some((s) => s.id === it.shape));
+  if (S.glass != null && !C.glass.some((g) => g.id === S.glass)) S.glass = null;
+  if (S.color != null && !C.colors.some((c) => c.id === S.color)) S.color = null;
+  renderPlaces(); renderShapes(); renderItems();
+  const h = location.hash.slice(1);
+  show(['est', 'measure', 'maint', 'gallery'].includes(h) ? h : 'home');
+}
+boot();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

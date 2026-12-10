@@ -1,0 +1,15 @@
+{
+  "name": "يوماس — احسب تكلفة شبابيكك",
+  "short_name": "يوماس",
+  "description": "ارسم شبابيكك واعرف التكلفة المبدئية، واطلب رفع مقاسات أو صيانة من يوماس للألومنيوم والزجاج.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4f6f2",
+  "theme_color": "#1d2422",
+  "icons": [
+    {"src": "../img/logo.png", "sizes": "100x52", "type": "image/png"}
+  ]
+}
