@@ -110,6 +110,16 @@ h2{font-size:18px;margin:18px 0 8px}
 .qmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;margin-bottom:10px}
 .qfoot{font-size:12px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 .num{direction:ltr;unicode-bidi:isolate}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.photos figure{margin:0;position:relative;width:84px;height:84px}
+.photos img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.photos button.rm{position:absolute;top:-8px;inset-inline-start:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--warn);color:#fff;font-weight:800;cursor:pointer}
+.photos label.add{width:84px;height:84px;border:2px dashed #c9cfc6;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--mute);text-align:center;line-height:1.2}
+.photos label.add b{font-size:26px;color:var(--g2);line-height:1}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 6px;counter-reset:st}
+.track span{font-size:12px;text-align:center;color:var(--mute);border-top:5px solid #dfe3dc;padding-top:6px}
+.track span.on{border-color:var(--g);color:var(--ink);font-weight:700}
+.big{font-size:20px;font-weight:800}
 .hidden{display:none!important}
 @media(max-width:420px){.two{grid-template-columns:1fr}.qmeta{grid-template-columns:1fr}}
 @media print{.top,.total,.noprint{display:none!important}body{background:#fff;padding:0}.quote{border:0;padding:0}.wrap{max-width:none}}
@@ -136,6 +146,7 @@ h2{font-size:18px;margin:18px 0 8px}
  <div class="tiles">
   <button class="tile" type="button" data-go="measure"><span class="ic">📏</span><b>اطلب رفع مقاسات</b><span>فني يجيلك يقيس في الميعاد اللي يناسبك</span></button>
   <button class="tile" type="button" data-go="maint"><span class="ic">🛠️</span><b>اطلب صيانة</b><span>شباك بيزيّق أو مش بيقفل أو زجاج مكسور</span></button>
+  <button class="tile" type="button" data-go="track"><span class="ic">🔎</span><b>تابع طلبك</b><span>طلبك وصل لفين وميعاد الفني</span></button>
   <button class="tile" type="button" data-go="gallery"><span class="ic">🏢</span><b>شغلنا</b><span>صور من مشاريعنا</span></button>
   <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>كلمنا واتساب</b><span class="num">0122 198 3803</span></a>
  </div>
@@ -197,12 +208,31 @@ h2{font-size:18px;margin:18px 0 8px}
    <div class="field"><label for="rSlot">الوقت</label><select id="rSlot"></select></div>
   </div>
   <div class="field"><label for="rNote" id="rNoteLbl">ملاحظات</label><textarea id="rNote" rows="3"></textarea></div>
+  <div class="field"><label id="rPhotosLbl">صور (اختياري، لحد 3)</label>
+   <div class="photos" id="rPhotos"></div>
+   <input type="file" id="rFile" accept="image/*" multiple class="hidden">
+  </div>
   <input type="text" id="rWeb" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
   <p class="note hidden" id="reqWithQuote">هيتبعت مع الطلب عرض السعر المبدئي اللي عملته (<span id="reqCount"></span>).</p>
   <p class="err" id="reqErr" role="alert"></p>
   <button class="btn block" type="submit" id="reqSend">ابعت الطلب</button>
  </form>
  <div class="ok hidden" id="reqOk"></div>
+</section>
+
+<!-- TRACK -->
+<section id="v-track" class="hidden">
+ <h1>تابع طلبك</h1>
+ <p class="sub">اكتب رقم الطلب اللي ظهرلك لما بعته، ورقم الموبايل اللي كتبته فيه.</p>
+ <form id="trForm" class="card" novalidate>
+  <div class="two">
+   <div class="field"><label for="tRef">رقم الطلب</label><input id="tRef" inputmode="numeric" dir="ltr" placeholder="مثلاً 25"></div>
+   <div class="field"><label for="tPhone">رقم الموبايل</label><input id="tPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
+  </div>
+  <p class="err" id="trErr" role="alert"></p>
+  <button class="btn block" type="submit" id="trSend">شوف حالة الطلب</button>
+ </form>
+ <div class="card hidden" id="trOut" aria-live="polite"></div>
 </section>
 
 <!-- GALLERY -->
@@ -338,16 +368,17 @@ function suggest() {
 let view = 'home', step = 1;
 function show(v) {
   view = v;
-  for (const id of ['home', 'est', 'req', 'gallery']) $('v-' + id).classList.toggle('hidden', id !== v && !(v === 'measure' || v === 'maint') || (id === 'req' && v !== 'measure' && v !== 'maint'));
   $('v-req').classList.toggle('hidden', !(v === 'measure' || v === 'maint'));
   $('v-est').classList.toggle('hidden', v !== 'est');
   $('v-home').classList.toggle('hidden', v !== 'home');
   $('v-gallery').classList.toggle('hidden', v !== 'gallery');
+  $('v-track').classList.toggle('hidden', v !== 'track');
   $('back').classList.toggle('hidden', v === 'home');
-  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا'}[v];
+  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا', track: 'تابع طلبك'}[v];
   if (v === 'est') goStep(step);
   if (v === 'measure' || v === 'maint') setupReq(v);
   if (v === 'gallery') loadGallery();
+  if (v === 'track') setupTrack();
   renderTotal();
   scrollTo(0, 0);
   try { history.replaceState(null, '', v === 'home' ? location.pathname : '#' + v); } catch (e) {}
@@ -494,8 +525,10 @@ let reqKind = 'measure';
 function setupReq(v) {
   reqKind = v === 'maint' ? 'maintenance' : 'measure';
   $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : 'اطلب معاينة ورفع مقاسات';
-  $('reqSub').textContent = v === 'maint' ? 'اكتب المشكلة باختصار، وهنكلمك نحدد ميعاد. لو عندك صورة للمشكلة ابعتها على الواتساب بعد ما تبعت الطلب.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
+  $('reqSub').textContent = v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وهنكلمك نحدد ميعاد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
   $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : 'ملاحظات (اختياري)';
+  $('rPhotosLbl').textContent = v === 'maint' ? 'صوّر المشكلة (لحد 3 صور) — بتساعد الفني يجيب معاه اللي محتاجه' : 'صور المكان (اختياري، لحد 3)';
+  photos = []; renderPhotos();
   $('rSlot').innerHTML = Object.entries(C ? C.slots : {}).map(([k, x]) => `<option value="${k}">${esc(x)}</option>`).join('');
   const d = new Date(); d.setDate(d.getDate() + 1); $('rDay').min = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const withQ = reqKind === 'measure' && S.items.length;
@@ -511,7 +544,8 @@ $('reqForm').onsubmit = async (e) => {
   try { localStorage.setItem(KEY + '-me', JSON.stringify({name, phone, area: $('rArea').value.trim()})); } catch (er) {}
   const body = {kind: reqKind, name, phone, area: $('rArea').value.trim(), place: S.place, day: $('rDay').value, slot: $('rSlot').value,
     note: $('rNote').value.trim(), website: $('rWeb').value,
-    items: reqKind === 'measure' ? S.items.map(({shape, w, h, count}) => ({shape, w, h, count})) : [],
+    items: reqKind === 'measure' ? S.items.map(({shape, w, h, count, room}) => ({shape, w, h, count, room: room || ''})) : [],
+    photos: photos.map((p) => p.data),
     systems: reqKind === 'measure' ? S.sys : {}, glass: reqKind === 'measure' ? S.glass : null, color: reqKind === 'measure' ? S.color : null,
     budget: S.budget};
   $('reqSend').disabled = true; $('reqErr').textContent = '';
@@ -520,13 +554,90 @@ $('reqForm').onsubmit = async (e) => {
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || 'x');
     if (reqKind === 'measure') { S.quoteNo = String(j.ref); save(); }
+    try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
     $('reqForm').classList.add('hidden');
     $('reqOk').classList.remove('hidden');
-    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>هنكلمك على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">ابعت صورة المشكلة واتساب</a>` : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
+    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>هنكلمك على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' && !photos.length ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">ابعت صورة المشكلة واتساب</a>` : reqKind === 'maintenance' ? '' : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="track">تابع طلبك</button></p><p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
     if (reqKind === 'measure' && S.items.length) step = 4;
   } catch (er) {
     $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
   } finally { $('reqSend').disabled = false; }
+};
+
+// ---------- photos (shrunk on the phone before they're sent) ----------
+let photos = [];
+const MAXP = 3;
+function renderPhotos() {
+  const box = $('rPhotos');
+  box.innerHTML = photos.map((p, k) => `<figure><img src="${p.data}" alt="صورة ${k + 1}"><button type="button" class="rm" data-rm="${k}" aria-label="شيل الصورة">×</button></figure>`).join('')
+    + (photos.length < MAXP ? '<label class="add" for="rFile"><b>+</b>صوّر أو اختار صورة</label>' : '');
+}
+$('rPhotos').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (b) { photos.splice(+b.dataset.rm, 1); renderPhotos(); } };
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('img')); };
+    img.src = url;
+  });
+}
+$('rFile').onchange = async () => {
+  const files = [...$('rFile').files].filter((f) => /^image\//.test(f.type)).slice(0, MAXP - photos.length);
+  $('rFile').value = '';
+  for (const f of files) { try { photos.push({data: await shrink(f)}); } catch (e) { $('reqErr').textContent = 'الصورة دي ماتفتحتش، جرّب صورة تانية.'; } }
+  renderPhotos();
+};
+
+// ---------- track a request ----------
+const TRACK = ['وصل', 'اتكلمنا معاك', 'اتحدد الميعاد', 'خلص'];
+function setupTrack() {
+  $('trOut').classList.add('hidden'); $('trErr').textContent = '';
+  try {
+    const last = JSON.parse(localStorage.getItem(KEY + '-last') || 'null');
+    if (last && !$('tRef').value) { $('tRef').value = last.ref; $('tPhone').value = last.phone; }
+    if (!$('tPhone').value) $('tPhone').focus();
+  } catch (e) {}
+  if ($('tRef').value && $('tPhone').value) $('trForm').requestSubmit();
+}
+function when(s) {  // 2026-12-21 11:00 -> السبت 21/12 الساعة 11:00
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(s || '');
+  if (!m) return esc(s);
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const day = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'][d.getDay()];
+  return `${day} <span class="num">${+m[3]}/${+m[2]}</span>` + (m[4] ? ` الساعة <span class="num">${m[4]}:${m[5]}</span>` : '');
+}
+$('trForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const ref = $('tRef').value.replace(/[^\d]/g, ''), phone = $('tPhone').value.replace(/[^\d+]/g, '');
+  if (!ref || phone.length < 8) { $('trErr').textContent = 'اكتب رقم الطلب ورقم الموبايل.'; return; }
+  $('trSend').disabled = true; $('trErr').textContent = ''; $('trOut').classList.add('hidden');
+  try {
+    const r = await fetch(`${API}/api/public/app-request-status?ref=${encodeURIComponent(ref)}&phone=${encodeURIComponent(phone)}`);
+    if (r.status === 404) { $('trErr').textContent = 'مش لاقيين طلب بالرقم ده والموبايل ده. اتأكد منهم، أو كلمنا واتساب.'; return; }
+    if (r.status === 429) { $('trErr').textContent = 'استنى شوية وجرب تاني.'; return; }
+    const j = await r.json();
+    if (!j.ok) throw new Error('x');
+    const steps = TRACK.map((t, k) => `<span class="${j.step > k ? 'on' : ''}">${t}</span>`).join('');
+    let line;
+    if (j.status === 'cancelled') line = '<p class="big">الطلب اتلغى</p><p>لو عايز تطلب تاني أو عندك سؤال، كلمنا واتساب.</p>';
+    else if (j.status === 'booked') line = `<p class="big">ميعاد الفني: ${when(j.booked_at)}</p><p>لو الميعاد مش مناسب كلمنا نغيّره.</p>`;
+    else if (j.status === 'done') line = '<p class="big">خلص ✔</p><p>شكراً إنك اخترت يوماس.</p>';
+    else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}هنكلمك نأكد الميعاد.</p>`;
+    $('trOut').innerHTML = `<h2 style="margin-top:0">طلب #${esc(j.ref)} · ${esc(j.kind)}</h2>${j.status === 'cancelled' ? '' : `<div class="track">${steps}</div>`}${line}
+      ${j.estimate_min ? `<p class="sub">السعر المبدئي اللي شفته: <span class="num">${fmt(+j.estimate_min)} – ${fmt(+j.estimate_max)}</span> جنيه (النهائي بعد المعاينة)</p>` : ''}
+      <a class="btn ghost block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + j.ref)}">كلمنا عن الطلب ده واتساب</a>`;
+    $('trOut').classList.remove('hidden');
+    try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
+  } catch (er) {
+    $('trErr').innerHTML = `ماقدرناش نوصل دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + ref)}" target="_blank" rel="noopener">0122 198 3803</a>`;
+  } finally { $('trSend').disabled = false; }
 };
 
 // ---------- gallery ----------
@@ -558,8 +669,10 @@ async function boot() {
   if (S.glass != null && !C.glass.some((g) => g.id === S.glass)) S.glass = null;
   if (S.color != null && !C.colors.some((c) => c.id === S.color)) S.color = null;
   renderPlaces(); renderShapes(); renderItems();
-  const h = location.hash.slice(1);
-  show(['est', 'measure', 'maint', 'gallery'].includes(h) ? h : 'home');
+  let h = location.hash.slice(1);
+  const tr = /^track-(\d+)$/.exec(h);  // a link the factory sends on WhatsApp: the request's number, never the phone
+  if (tr) { h = 'track'; $('tRef').value = tr[1]; try { const last = JSON.parse(localStorage.getItem(KEY + '-last') || 'null'); if (last && String(last.ref) === tr[1]) $('tPhone').value = last.phone; } catch (e) {} }
+  show(['est', 'measure', 'maint', 'gallery', 'track'].includes(h) ? h : 'home');
 }
 boot();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
