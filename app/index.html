@@ -120,6 +120,25 @@ h2{font-size:18px;margin:18px 0 8px}
 .track span{font-size:12px;text-align:center;color:var(--mute);border-top:5px solid #dfe3dc;padding-top:6px}
 .track span.on{border-color:var(--g);color:var(--ink);font-weight:700}
 .big{font-size:20px;font-weight:800}
+#intro{position:fixed;inset:0;z-index:100;background:#0e1110;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{position:relative;width:100%;height:100%;object-fit:contain;background:transparent}
+#intro #introBg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.75) saturate(1.2)}
+#intro .ib{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:10px;inset-inline:0;justify-content:center}
+#intro .ib button{border:0;border-radius:999px;padding:10px 20px;min-height:44px;font:700 15px Cairo,Tahoma,sans-serif;cursor:pointer}
+#intro .skip{background:var(--g);color:#10240a}
+#intro .snd{background:#ffffff26;color:#fff;backdrop-filter:blur(4px)}
+.car-types{display:grid;gap:12px}
+.car{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.car img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#f4f2ef}
+.car .cb{padding:12px 14px}
+.car h3{margin:0 0 4px;font-size:17px}
+.car .sz{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.car .sz span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.car p{margin:0;color:var(--mute);font-size:14px}
+.car-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.car-why div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.car-why b{display:block;font-size:15px}
 .hidden{display:none!important}
 @media(max-width:420px){.two{grid-template-columns:1fr}.qmeta{grid-template-columns:1fr}}
 @media print{.top,.total,.noprint{display:none!important}body{background:#fff;padding:0}.quote{border:0;padding:0}.wrap{max-width:none}}
@@ -127,6 +146,11 @@ h2{font-size:18px;margin:18px 0 8px}
 </style>
 </head>
 <body>
+<div id="intro" class="hidden" aria-label="فيديو يوماس">
+ <video id="introBg" src="intro.mp4" poster="intro.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+ <video id="introV" src="intro.mp4" poster="intro.jpg" muted playsinline preload="auto"></video>
+ <div class="ib"><button type="button" class="snd" id="introSnd">🔊 شغّل الصوت</button><button type="button" class="skip" id="introSkip">ادخل على التطبيق ←</button></div>
+</div>
 <header class="top">
  <button type="button" id="back" aria-label="رجوع" class="hidden">→</button>
  <img src="../img/logo.png" alt="UOMAS">
@@ -147,6 +171,7 @@ h2{font-size:18px;margin:18px 0 8px}
   <button class="tile" type="button" data-go="measure"><span class="ic">📏</span><b>اطلب رفع مقاسات</b><span>فني يجيلك يقيس في الميعاد اللي يناسبك</span></button>
   <button class="tile" type="button" data-go="maint"><span class="ic">🛠️</span><b>اطلب صيانة</b><span>شباك بيزيّق أو مش بيقفل أو زجاج مكسور</span></button>
   <button class="tile" type="button" data-go="track"><span class="ic">🔎</span><b>تابع طلبك</b><span>طلبك وصل لفين وميعاد الفني</span></button>
+  <button class="tile" type="button" data-go="caravan"><span class="ic">🏠</span><b>الكرفانات</b><span>كرفانات جاهزة وفك وتركيب وقابلة للتوسعة</span></button>
   <button class="tile" type="button" data-go="gallery"><span class="ic">🏢</span><b>شغلنا</b><span>صور من مشاريعنا</span></button>
   <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>كلمنا واتساب</b><span class="num">0122 198 3803</span></a>
  </div>
@@ -207,6 +232,13 @@ h2{font-size:18px;margin:18px 0 8px}
    <div class="field"><label for="rDay">اليوم اللي يناسبك</label><input id="rDay" type="date" dir="ltr"></div>
    <div class="field"><label for="rSlot">الوقت</label><select id="rSlot"></select></div>
   </div>
+  <div id="carBox" class="hidden">
+   <div class="field"><label for="cType">نوع الكرفان</label><select id="cType"><option value="جاهز للاستخدام">جاهز للاستخدام</option><option value="فك وتركيب">فك وتركيب</option><option value="قابل للتوسعة">قابل للتوسعة (6×7 م)</option></select></div>
+   <div class="two"><div class="field"><label for="cLen">الطول</label><select id="cLen"><option>3 م</option><option selected>6 م</option><option>9 م</option><option>12 م</option></select></div>
+   <div class="field"><label for="cCount">العدد</label><input id="cCount" inputmode="numeric" dir="ltr" value="1"></div></div>
+   <div class="field"><label for="cUse">هتستخدمه في إيه؟</label><select id="cUse"><option>سكن</option><option>مكتب</option><option>موقع مشروع</option><option>غرفة أمن / مراقبة</option><option>مركز طبي / معرض</option><option>حاجة تانية</option></select></div>
+   <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="cNoor"> عايز نور بوكس (طاقة شمسية)</label>
+  </div>
   <div class="field"><label for="rNote" id="rNoteLbl">ملاحظات</label><textarea id="rNote" rows="3"></textarea></div>
   <div class="field"><label id="rPhotosLbl">صور (اختياري، لحد 3)</label>
    <div class="photos" id="rPhotos"></div>
@@ -218,6 +250,31 @@ h2{font-size:18px;margin:18px 0 8px}
   <button class="btn block" type="submit" id="reqSend">ابعت الطلب</button>
  </form>
  <div class="ok hidden" id="reqOk"></div>
+</section>
+
+<!-- CARAVANS -->
+<section id="v-caravan" class="hidden">
+ <h1>الكرفانات</h1>
+ <p class="sub">بنصنع في مصنع يوماس كرفانات بهيكل معدني وألواح ساندوتش بانل، للسكن والمكاتب ومواقع المشاريع. بنفصّل الكرفان على حسب استخدامك: المقاس، الأبواب والشبابيك، الكهربا، والتشطيب.</p>
+ <div class="car-types">
+  <div class="car"><img src="../img/caravan-3.jpg" alt="كرفان جاهز للاستخدام" loading="lazy"><div class="cb"><h3>1 · كرفان جاهز للاستخدام</h3>
+   <div class="sz"><span>العرض 3.6 م</span><span>3 م</span><span>6 م</span><span>9 م</span><span>12 م</span></div>
+   <p>متجهّز بالكامل للسكن أو المكتب. مناسب لمواقع المشاريع، المكاتب، وغرف المراقبة والأمن.</p></div></div>
+  <div class="car"><img src="../img/caravan-2.jpg" alt="كرفان فك وتركيب" loading="lazy"><div class="cb"><h3>2 · كرفان فك وتركيب</h3>
+   <div class="sz"><span>العرض 3.6 م</span><span>3 م</span><span>6 م</span><span>9 م</span><span>12 م</span></div>
+   <p>بيتصنع في المصنع ويتجمّع في الموقع بسهولة. مناسب للنقل السريع والمشاريع المؤقتة.</p></div></div>
+  <div class="car"><img src="../img/caravan-1.jpg" alt="كرفان قابل للتوسعة" loading="lazy"><div class="cb"><h3>3 · كرفان قابل للتوسعة</h3>
+   <div class="sz"><span>6 × 7 م</span></div>
+   <p>جوانبه بتتفتح فتكبر المساحة. بيستخدم كمركز طبي، معرض، مكتب تنفيذي، أو وحدة متكاملة متنقلة.</p></div></div>
+ </div>
+ <div class="car-why">
+  <div><b>⚡ أسرع</b>من 7 لـ 15 يوم بدل شهور في البنا العادي</div>
+  <div><b>🚚 بيتنقل</b>تفكه وتنقله وتستخدمه تاني في مكان تاني</div>
+  <div><b>📐 على مقاسك</b>التصميم والتقسيم حسب استخدامك</div>
+  <div><b>☀️ نور بوكس</b>وحدة طاقة شمسية جوه الكرفان تشغّله من غير كهربا عمومية</div>
+ </div>
+ <button class="btn block" type="button" data-go="caravanReq">اطلب عرض سعر كرفان</button>
+ <p style="margin-top:10px"><a class="btn ghost block" href="https://wa.me/201221983803?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%81%D8%A7%D9%86%D8%A7%D8%AA" target="_blank" rel="noopener">اسألنا واتساب</a></p>
 </section>
 
 <!-- TRACK -->
@@ -368,15 +425,16 @@ function suggest() {
 let view = 'home', step = 1;
 function show(v) {
   view = v;
-  $('v-req').classList.toggle('hidden', !(v === 'measure' || v === 'maint'));
+  $('v-req').classList.toggle('hidden', !(v === 'measure' || v === 'maint' || v === 'caravanReq'));
+  $('v-caravan').classList.toggle('hidden', v !== 'caravan');
   $('v-est').classList.toggle('hidden', v !== 'est');
   $('v-home').classList.toggle('hidden', v !== 'home');
   $('v-gallery').classList.toggle('hidden', v !== 'gallery');
   $('v-track').classList.toggle('hidden', v !== 'track');
   $('back').classList.toggle('hidden', v === 'home');
-  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا', track: 'تابع طلبك'}[v];
+  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا', track: 'تابع طلبك', caravan: 'الكرفانات', caravanReq: 'عرض سعر كرفان'}[v];
   if (v === 'est') goStep(step);
-  if (v === 'measure' || v === 'maint') setupReq(v);
+  if (v === 'measure' || v === 'maint' || v === 'caravanReq') setupReq(v);
   if (v === 'gallery') loadGallery();
   if (v === 'track') setupTrack();
   renderTotal();
@@ -523,11 +581,13 @@ $('editMore').onclick = () => goStep(1);
 // ---------- requests ----------
 let reqKind = 'measure';
 function setupReq(v) {
-  reqKind = v === 'maint' ? 'maintenance' : 'measure';
-  $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : 'اطلب معاينة ورفع مقاسات';
-  $('reqSub').textContent = v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وهنكلمك نحدد ميعاد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
-  $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : 'ملاحظات (اختياري)';
-  $('rPhotosLbl').textContent = v === 'maint' ? 'صوّر المشكلة (لحد 3 صور) — بتساعد الفني يجيب معاه اللي محتاجه' : 'صور المكان (اختياري، لحد 3)';
+  reqKind = v === 'maint' ? 'maintenance' : v === 'caravanReq' ? 'caravan' : 'measure';
+  const car = reqKind === 'caravan';
+  $('carBox').classList.toggle('hidden', !car); $('dayBox').classList.toggle('hidden', car);
+  $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : car ? 'اطلب عرض سعر كرفان' : 'اطلب معاينة ورفع مقاسات';
+  $('reqSub').textContent = car ? 'اختار نوع الكرفان ومقاسه وهتستخدمه في إيه، وهنكلمك بعرض السعر.' : v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وهنكلمك نحدد ميعاد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
+  $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : car ? 'أي تفاصيل تانية (تقسيم، حمام، مطبخ، تكييف…)' : 'ملاحظات (اختياري)';
+  $('rPhotosLbl').textContent = car ? 'صورة المكان أو كرفان عاجبك (اختياري)' : v === 'maint' ? 'صوّر المشكلة (لحد 3 صور) — بتساعد الفني يجيب معاه اللي محتاجه' : 'صور المكان (اختياري، لحد 3)';
   photos = []; renderPhotos();
   $('rSlot').innerHTML = Object.entries(C ? C.slots : {}).map(([k, x]) => `<option value="${k}">${esc(x)}</option>`).join('');
   const d = new Date(); d.setDate(d.getDate() + 1); $('rDay').min = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -543,7 +603,7 @@ $('reqForm').onsubmit = async (e) => {
   if (!name || phone.length < 8) { $('reqErr').textContent = 'اكتب اسمك ورقم موبايلك عشان نكلمك.'; return; }
   try { localStorage.setItem(KEY + '-me', JSON.stringify({name, phone, area: $('rArea').value.trim()})); } catch (er) {}
   const body = {kind: reqKind, name, phone, area: $('rArea').value.trim(), place: S.place, day: $('rDay').value, slot: $('rSlot').value,
-    note: $('rNote').value.trim(), website: $('rWeb').value,
+    note: (reqKind === 'caravan' ? `كرفان ${$('cType').value}${$('cType').value.includes('6×7') ? '' : ' 3.6×' + $('cLen').value} — العدد ${$('cCount').value.replace(/[^\d]/g, '') || 1} — الاستخدام: ${$('cUse').value}${$('cNoor').checked ? ' — مع نور بوكس' : ''}\n` : '') + $('rNote').value.trim(), website: $('rWeb').value,
     items: reqKind === 'measure' ? S.items.map(({shape, w, h, count, room}) => ({shape, w, h, count, room: room || ''})) : [],
     photos: photos.map((p) => p.data),
     systems: reqKind === 'measure' ? S.sys : {}, glass: reqKind === 'measure' ? S.glass : null, color: reqKind === 'measure' ? S.color : null,
@@ -563,6 +623,25 @@ $('reqForm').onsubmit = async (e) => {
     $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
   } finally { $('reqSend').disabled = false; }
 };
+
+$('cType').onchange = () => { $('cLen').disabled = $('cType').value === 'قابل للتوسعة'; };
+
+// ---------- the opening film (the owner, 2026-12-19): once per opening, never over a link to a page
+(function intro() {
+  const box = $('intro'), v = $('introV'), bg = $('introBg');
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY + '-intro') === '1'; } catch (e) {}
+  if (seen || location.hash.length > 1) return;
+  try { sessionStorage.setItem(KEY + '-intro', '1'); } catch (e) {}
+  box.classList.remove('hidden');
+  const done = () => { box.classList.add('out'); v.pause(); bg.pause(); setTimeout(() => box.classList.add('hidden'), 500); };
+  v.onplay = () => { bg.currentTime = v.currentTime; bg.play().catch(() => {}); };
+  v.ontimeupdate = () => { if (Math.abs(bg.currentTime - v.currentTime) > 0.6) bg.currentTime = v.currentTime; };
+  $('introSkip').onclick = done; v.onended = done; v.onerror = done;
+  $('introSnd').onclick = () => { v.muted = !v.muted; $('introSnd').textContent = v.muted ? '🔊 شغّل الصوت' : '🔇 اقفل الصوت'; if (v.paused) v.play().catch(() => {}); };
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays, a tap plays it */ box.onclick = (e) => { if (e.target === v) v.play().catch(done); }; });
+})();
 
 // ---------- photos (shrunk on the phone before they're sent) ----------
 let photos = [];
@@ -672,7 +751,7 @@ async function boot() {
   let h = location.hash.slice(1);
   const tr = /^track-(\d+)$/.exec(h);  // a link the factory sends on WhatsApp: the request's number, never the phone
   if (tr) { h = 'track'; $('tRef').value = tr[1]; try { const last = JSON.parse(localStorage.getItem(KEY + '-last') || 'null'); if (last && String(last.ref) === tr[1]) $('tPhone').value = last.phone; } catch (e) {} }
-  show(['est', 'measure', 'maint', 'gallery', 'track'].includes(h) ? h : 'home');
+  show(['est', 'measure', 'maint', 'gallery', 'track', 'caravan'].includes(h) ? h : 'home');
 }
 boot();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
