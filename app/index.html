@@ -174,7 +174,6 @@ h2{font-size:18px;margin:18px 0 8px}
   <button class="tile" type="button" data-go="measure"><span class="ic">📏</span><b>اطلب رفع مقاسات</b><span>فني يجيلك يقيس في الميعاد اللي يناسبك</span></button>
   <button class="tile" type="button" data-go="maint"><span class="ic">🛠️</span><b>اطلب صيانة</b><span>شباك بيزيّق أو مش بيقفل أو زجاج مكسور</span></button>
   <button class="tile" type="button" data-go="track"><span class="ic">🔎</span><b>تابع طلبك</b><span>طلبك وصل لفين وميعاد الفني</span></button>
-  <button class="tile" type="button" data-go="caravan"><span class="ic">🏠</span><b>الكرفانات</b><span>كرفانات جاهزة وفك وتركيب وقابلة للتوسعة</span></button>
   <button class="tile" type="button" data-go="gallery"><span class="ic">🏢</span><b>شغلنا</b><span>صور من مشاريعنا</span></button>
   <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>خدمة العملاء — واتساب</b><span class="num">0122 198 3803</span></a>
  </div>
@@ -758,7 +757,7 @@ async function boot() {
   let h = location.hash.slice(1);
   const tr = /^track-(\d+)$/.exec(h);  // a link the factory sends on WhatsApp: the request's number, never the phone
   if (tr) { h = 'track'; $('tRef').value = tr[1]; try { const last = JSON.parse(localStorage.getItem(KEY + '-last') || 'null'); if (last && String(last.ref) === tr[1]) $('tPhone').value = last.phone; } catch (e) {} }
-  show(['est', 'measure', 'maint', 'gallery', 'track', 'caravan'].includes(h) ? h : 'home');
+  show(['est', 'measure', 'maint', 'gallery', 'track'].includes(h) ? h : 'home');
 }
 boot();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
