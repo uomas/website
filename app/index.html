@@ -176,7 +176,7 @@ h2{font-size:18px;margin:18px 0 8px}
   <button class="tile" type="button" data-go="track"><span class="ic">🔎</span><b>تابع طلبك</b><span>طلبك وصل لفين وميعاد الفني</span></button>
   <button class="tile" type="button" data-go="caravan"><span class="ic">🏠</span><b>الكرفانات</b><span>كرفانات جاهزة وفك وتركيب وقابلة للتوسعة</span></button>
   <button class="tile" type="button" data-go="gallery"><span class="ic">🏢</span><b>شغلنا</b><span>صور من مشاريعنا</span></button>
-  <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>كلمنا واتساب</b><span class="num">0122 198 3803</span></a>
+  <a class="tile" href="https://wa.me/201221983803" target="_blank" rel="noopener"><span class="ic">💬</span><b>خدمة العملاء — واتساب</b><span class="num">0122 198 3803</span></a>
  </div>
  <p class="sub" id="pricesNote"></p>
 </section>
@@ -278,7 +278,7 @@ h2{font-size:18px;margin:18px 0 8px}
   <div><b>☀️ نور بوكس</b>وحدة طاقة شمسية جوه الكرفان تشغّله من غير كهربا عمومية</div>
  </div>
  <button class="btn block" type="button" data-go="caravanReq">اطلب عرض سعر كرفان</button>
- <p style="margin-top:10px"><a class="btn ghost block" href="https://wa.me/201221983803?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%81%D8%A7%D9%86%D8%A7%D8%AA" target="_blank" rel="noopener">اسألنا واتساب</a></p>
+ <p style="margin-top:10px"><a class="btn ghost block" href="https://wa.me/201221983803?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%81%D8%A7%D9%86%D8%A7%D8%AA" target="_blank" rel="noopener">استفسر عبر خدمة العملاء</a></p>
 </section>
 
 <!-- TRACK -->
@@ -589,7 +589,7 @@ function setupReq(v) {
   const car = reqKind === 'caravan';
   $('carBox').classList.toggle('hidden', !car); $('dayBox').classList.toggle('hidden', car);
   $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : car ? 'اطلب عرض سعر كرفان' : 'اطلب معاينة ورفع مقاسات';
-  $('reqSub').textContent = car ? 'اختار نوع الكرفان ومقاسه وهتستخدمه في إيه، وهنكلمك بعرض السعر.' : v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وهنكلمك نحدد ميعاد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وهنكلمك نأكد.';
+  $('reqSub').textContent = car ? 'اختار نوع الكرفان ومقاسه وهتستخدمه في إيه، وسيتواصل معك فريق يوماس بعرض السعر.' : v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وسيتواصل معك فريق يوماس لتحديد موعد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وسيتواصل معك فريق يوماس للتأكيد.';
   $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : car ? 'أي تفاصيل تانية (تقسيم، حمام، مطبخ، تكييف…)' : 'ملاحظات (اختياري)';
   $('rPhotosLbl').textContent = car ? 'صورة المكان أو كرفان عاجبك (اختياري)' : v === 'maint' ? 'صوّر المشكلة (لحد 3 صور) — بتساعد الفني يجيب معاه اللي محتاجه' : 'صور المكان (اختياري، لحد 3)';
   photos = []; renderPhotos();
@@ -604,7 +604,7 @@ function setupReq(v) {
 $('reqForm').onsubmit = async (e) => {
   e.preventDefault();
   const name = $('rName').value.trim(), phone = $('rPhone').value.replace(/[^\d+]/g, '');
-  if (!name || phone.length < 8) { $('reqErr').textContent = 'اكتب اسمك ورقم موبايلك عشان نكلمك.'; return; }
+  if (!name || phone.length < 8) { $('reqErr').textContent = 'اكتب اسمك ورقم موبايلك للتواصل معك.'; return; }
   try { localStorage.setItem(KEY + '-me', JSON.stringify({name, phone, area: $('rArea').value.trim()})); } catch (er) {}
   const body = {kind: reqKind, name, phone, area: $('rArea').value.trim(), place: S.place, day: $('rDay').value, slot: $('rSlot').value,
     note: (reqKind === 'caravan' ? `كرفان ${$('cType').value}${$('cType').value.includes('6×7') ? '' : ' 3.6×' + $('cLen').value} — العدد ${$('cCount').value.replace(/[^\d]/g, '') || 1} — الاستخدام: ${$('cUse').value}${$('cNoor').checked ? ' — مع نور بوكس' : ''}\n` : '') + $('rNote').value.trim(), website: $('rWeb').value,
@@ -621,10 +621,10 @@ $('reqForm').onsubmit = async (e) => {
     try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
     $('reqForm').classList.add('hidden');
     $('reqOk').classList.remove('hidden');
-    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>هنكلمك على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' && !photos.length ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">ابعت صورة المشكلة واتساب</a>` : reqKind === 'maintenance' ? '' : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="track">تابع طلبك</button></p><p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
+    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>سيتواصل معك فريق يوماس على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' && !photos.length ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">إرسال صورة المشكلة عبر واتساب</a>` : reqKind === 'maintenance' ? '' : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="track">تابع طلبك</button></p><p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
     if (reqKind === 'measure' && S.items.length) step = 4;
   } catch (er) {
-    $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
+    $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. يرجى التواصل مع خدمة العملاء عبر واتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
   } finally { $('reqSend').disabled = false; }
 };
 
@@ -679,7 +679,7 @@ $('rFile').onchange = async () => {
 };
 
 // ---------- track a request ----------
-const TRACK = ['وصل', 'اتكلمنا معاك', 'اتحدد الميعاد', 'خلص'];
+const TRACK = ['تم الاستلام', 'تم التواصل', 'تم تحديد الموعد', 'تم التنفيذ'];
 function setupTrack() {
   $('trOut').classList.add('hidden'); $('trErr').textContent = '';
   try {
@@ -703,26 +703,26 @@ $('trForm').onsubmit = async (e) => {
   $('trSend').disabled = true; $('trErr').textContent = ''; $('trOut').classList.add('hidden');
   try {
     const r = await fetch(`${API}/api/public/app-request-status?ref=${encodeURIComponent(ref)}&phone=${encodeURIComponent(phone)}`);
-    if (r.status === 404) { $('trErr').textContent = 'مش لاقيين طلب بالرقم ده والموبايل ده. اتأكد منهم، أو كلمنا واتساب.'; return; }
+    if (r.status === 404) { $('trErr').textContent = 'لم نجد طلبًا بهذا الرقم ورقم الموبايل. يرجى التأكد منهما، أو التواصل مع خدمة العملاء.'; return; }
     if (r.status === 429) { $('trErr').textContent = 'استنى شوية وجرب تاني.'; return; }
     const j = await r.json();
     if (!j.ok) throw new Error('x');
     const steps = TRACK.map((t, k) => `<span class="${j.step > k ? 'on' : ''}">${t}</span>`).join('');
     let line;
-    if (j.status === 'cancelled') line = '<p class="big">الطلب اتلغى</p><p>لو عايز تطلب تاني أو عندك سؤال، كلمنا واتساب.</p>';
-    else if (j.status === 'booked') line = `<p class="big">ميعاد الفني: ${when(j.booked_at)}</p><p>لو الميعاد مش مناسب كلمنا نغيّره.</p>`;
-    else if (j.status === 'done') line = '<p class="big">خلص ✔</p><p>شكراً إنك اخترت يوماس.</p>';
-    else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}هنكلمك نأكد الميعاد.</p>`;
+    if (j.status === 'cancelled') line = '<p class="big">تم إلغاء الطلب</p><p>لطلب جديد أو لأي استفسار، يرجى التواصل مع خدمة العملاء.</p>';
+    else if (j.status === 'booked') line = `<p class="big">موعد زيارة الفني: ${when(j.booked_at)}</p><p>إذا كان الموعد غير مناسب، يرجى التواصل مع خدمة العملاء لتعديله.</p>`;
+    else if (j.status === 'done') line = '<p class="big">تم التنفيذ ✔</p><p>شكرًا لاختياركم يوماس.</p>';
+    else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}سيتواصل معك فريق يوماس لتأكيد الموعد.</p>`;
     $('trOut').innerHTML = `<h2 style="margin-top:0">طلب #${esc(j.ref)} · ${esc(j.kind)}</h2>${j.status === 'cancelled' ? '' : `<div class="track">${steps}</div>`}${line}
-      ${j.quote_total ? `<div class="quote"><p class="q-h">عرض السعر من يوماس</p><p class="q-t"><span class="num">${fmt(+j.quote_total)}</span> جنيه</p><p class="sub" style="margin:0 0 8px">${esc(j.quote_note || 'شامل الضرايب')}</p>
+      ${j.quote_total ? `<div class="quote"><p class="q-h">عرض السعر من يوماس</p><p class="q-t"><span class="num">${fmt(+j.quote_total)}</span> جنيه</p><p class="sub" style="margin:0 0 8px">${esc(j.quote_note || 'شاملة الضرائب')}</p>
         ${(j.quote_lines || []).length ? `<table class="q-l"><thead><tr><th>البند</th><th>المقاس</th><th>عدد</th><th>السعر</th></tr></thead><tbody>${j.quote_lines.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.w)}×${esc(x.h)}</td><td class="num">${esc(x.count)}</td><td class="num">${x.total ? fmt(+x.total) : '—'}</td></tr>`).join('')}</tbody></table>` : ''}
-        <a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('موافق على عرض السعر لطلبي رقم #' + j.ref + ' — عايز أكمل')}">موافق على العرض — كلمونا</a></div>`
+        <a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('أؤكد الموافقة على عرض السعر للطلب رقم #' + j.ref)}">تأكيد الموافقة على عرض السعر</a></div>`
       : j.estimate_min ? `<p class="sub">السعر المبدئي اللي شفته: <span class="num">${fmt(+j.estimate_min)} – ${fmt(+j.estimate_max)}</span> جنيه (النهائي بعد المعاينة)</p>` : ''}
-      <a class="btn ghost block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + j.ref)}">كلمنا عن الطلب ده واتساب</a>`;
+      <a class="btn ghost block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + j.ref)}">التواصل مع خدمة العملاء</a>`;
     $('trOut').classList.remove('hidden');
     try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
   } catch (er) {
-    $('trErr').innerHTML = `ماقدرناش نوصل دلوقتي. كلمنا على الواتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + ref)}" target="_blank" rel="noopener">0122 198 3803</a>`;
+    $('trErr').innerHTML = `ماقدرناش نوصل دلوقتي. يرجى التواصل مع خدمة العملاء عبر واتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + ref)}" target="_blank" rel="noopener">0122 198 3803</a>`;
   } finally { $('trSend').disabled = false; }
 };
 
@@ -746,7 +746,7 @@ async function boot() {
     C = null;
   }
   if (!C) {
-    $('v-home').insertAdjacentHTML('beforeend', '<div class="note">الأسعار مش متاحة دلوقتي. تقدر تطلب معاينة أو تكلمنا واتساب.</div>');
+    $('v-home').insertAdjacentHTML('beforeend', '<div class="note">الأسعار مش متاحة دلوقتي. يمكنك طلب معاينة أو التواصل مع خدمة العملاء.</div>');
     C = {shapes: [], systems: [], glass: [], colors: [], kinds: {}, places: {}, slots: {morning: 'الصبح', noon: 'الضهر', evening: 'بالليل'}, prices_updated: ''};
   }
   if (C.prices_updated) $('pricesNote').textContent = `الأسعار محدثة ${C.prices_updated}. السعر النهائي بعد المعاينة.`;
