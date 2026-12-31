@@ -109,6 +109,9 @@ h2{font-size:18px;margin:18px 0 8px}
 .qt tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 .qmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;margin-bottom:10px}
 .qfoot{font-size:12px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.quote{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.quote .q-h{margin:0;font-weight:700}.quote .q-t{margin:4px 0;font-size:1.8rem;font-weight:800}
+.q-l{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.9rem}.q-l th,.q-l td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}
 .num{direction:ltr;unicode-bidi:isolate}
 .photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .photos figure{margin:0;position:relative;width:84px;height:84px}
@@ -711,7 +714,10 @@ $('trForm').onsubmit = async (e) => {
     else if (j.status === 'done') line = '<p class="big">خلص ✔</p><p>شكراً إنك اخترت يوماس.</p>';
     else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}هنكلمك نأكد الميعاد.</p>`;
     $('trOut').innerHTML = `<h2 style="margin-top:0">طلب #${esc(j.ref)} · ${esc(j.kind)}</h2>${j.status === 'cancelled' ? '' : `<div class="track">${steps}</div>`}${line}
-      ${j.estimate_min ? `<p class="sub">السعر المبدئي اللي شفته: <span class="num">${fmt(+j.estimate_min)} – ${fmt(+j.estimate_max)}</span> جنيه (النهائي بعد المعاينة)</p>` : ''}
+      ${j.quote_total ? `<div class="quote"><p class="q-h">عرض السعر من يوماس</p><p class="q-t"><span class="num">${fmt(+j.quote_total)}</span> جنيه</p><p class="sub" style="margin:0 0 8px">${esc(j.quote_note || 'شامل الضرايب')}</p>
+        ${(j.quote_lines || []).length ? `<table class="q-l"><thead><tr><th>البند</th><th>المقاس</th><th>عدد</th><th>السعر</th></tr></thead><tbody>${j.quote_lines.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.w)}×${esc(x.h)}</td><td class="num">${esc(x.count)}</td><td class="num">${x.total ? fmt(+x.total) : '—'}</td></tr>`).join('')}</tbody></table>` : ''}
+        <a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('موافق على عرض السعر لطلبي رقم #' + j.ref + ' — عايز أكمل')}">موافق على العرض — كلمونا</a></div>`
+      : j.estimate_min ? `<p class="sub">السعر المبدئي اللي شفته: <span class="num">${fmt(+j.estimate_min)} – ${fmt(+j.estimate_max)}</span> جنيه (النهائي بعد المعاينة)</p>` : ''}
       <a class="btn ghost block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('بخصوص طلبي رقم #' + j.ref)}">كلمنا عن الطلب ده واتساب</a>`;
     $('trOut').classList.remove('hidden');
     try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
