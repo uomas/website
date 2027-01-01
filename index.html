@@ -38,25 +38,26 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 <body>
 
 <style>
-.site-header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.site-header .container{display:flex;align-items:center;min-height:75px;gap:12px}
-.logo img{height:52px;width:auto}
-.menu{display:flex;margin-inline-start:auto;flex-wrap:wrap}
-.menu a{font:600 13px Raleway,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--h);padding:0 13px;line-height:75px}
+.site-header{position:sticky;top:0;z-index:20;background:#0b0c0d;box-shadow:0 2px 10px rgba(0,0,0,.35);border-bottom:2px solid var(--g)}
+.site-header .container{display:flex;align-items:center;min-height:92px;gap:12px}
+.logo img{height:76px;width:auto}
+@media(max-width:600px){.site-header .container{min-height:72px}.logo img{height:56px}}
+.menu{display:flex;margin-inline-start:auto;flex-wrap:nowrap}
+.menu a{font:600 13px Raleway,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#e9ecea;padding:0 10px;line-height:92px;white-space:nowrap}
 .menu a:hover,.menu a.on{color:var(--g)}
 .menu a.app-link{color:var(--g);font-weight:800}
-.lang{font:700 12px Raleway,sans-serif;text-transform:uppercase;border:2px solid var(--g);color:var(--h);background:none;border-radius:2px;padding:7px 12px;cursor:pointer;min-height:36px}
-.burger{display:none;background:none;border:0;font-size:24px;color:var(--h);width:44px;height:44px;cursor:pointer}
-@media(max-width:1000px){
+.lang{font:700 12px Raleway,sans-serif;text-transform:uppercase;border:2px solid var(--g);color:#fff;background:none;border-radius:2px;padding:7px 12px;cursor:pointer;min-height:36px}
+.burger{display:none;background:none;border:0;font-size:24px;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:1180px){
  .burger{display:block;margin-inline-start:auto}
- .menu{display:none;position:absolute;top:75px;inset-inline:0;background:#fff;flex-direction:column;box-shadow:0 6px 12px rgba(0,0,0,.08)}
+ .menu{display:none;position:absolute;top:100%;inset-inline:0;background:#0b0c0d;flex-direction:column;box-shadow:0 6px 12px rgba(0,0,0,.3)}
  .menu.open{display:flex}
- .menu a{line-height:48px;padding:0 20px;border-top:1px solid #eee}
+ .menu a{line-height:48px;padding:0 20px;border-top:1px solid #222}
 }
 </style>
 <header class="site-header" id="page">
  <div class="container">
-  <a class="logo" href="#page"><img src="img/logo.png" alt="UOMAS logo"></a>
+  <a class="logo" href="#page"><img src="img/logo-dark.svg" alt="UOMAS · For General Contracting" width="161" height="76"></a>
   <nav class="menu" id="menu">
    <a href="#page"><span class="en">Home</span><span class="ar">الرئيسية</span></a>
    <a href="#about"><span class="en">About</span><span class="ar">من نحن</span></a>
@@ -74,7 +75,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 </header>
 
 <style>
-.hero{position:relative;min-height:calc(100vh - 75px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#222}
+.hero{position:relative;min-height:calc(100vh - 92px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#222}
 .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
 .hero .bg.show{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
@@ -90,6 +91,13 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 .hero{flex-direction:column}
 .hero-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero-content .btns{display:flex;flex-wrap:wrap;justify-content:center}
+.ticker{position:relative;z-index:1;width:100%;overflow:hidden;background:var(--g);color:#0b0c0d;direction:ltr}
+.ticker-track{display:flex;width:max-content;animation:tick 45s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track>span{display:inline-flex;align-items:center;gap:14px;padding:11px 0;margin-inline-end:14px;font:800 14px Raleway,Cairo,sans-serif;text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.ticker-track>span::after{content:"\25C6";font-size:9px;opacity:.6}
+html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;font-size:15px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero-strip{position:relative;z-index:1;width:100%;background:rgba(20,25,24,.78);backdrop-filter:blur(4px);border-top:3px solid var(--g)}
 .hero-strip .container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:16px}
 .hero-strip span{display:flex;align-items:center;justify-content:center;gap:10px;font:600 14px Raleway,Cairo,sans-serif;color:#e8ece9}
@@ -98,16 +106,14 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 </style>
 <section class="hero" id="hero">
  <div class="bg show bg1"></div>
- <div class="bg bg2"></div>
- <div class="bg bg3"></div>
- <div class="bg bg4"></div>
- <style>.bg1{background-image:url(img/hero-cw.jpg)}.bg2{background-image:url(img/hero-stock-1.jpg)}.bg3{background-image:url(img/hero-stock-2.jpg)}.bg4{background-image:url(img/raya-day.jpg)}</style>
+ <style>.bg1{background-image:url(img/hero-cw.jpg)}</style>
  <div class="hero-content">
   <h1 class="hero-large-text"><span class="en">Welcome to <b>Uomas</b></span><span class="ar">مرحباً بكم في <b>يوماس</b></span></h1>
   <p class="hero-small-text"><span class="en">We offer a range of services including glass interfaces, doors, windows, partitions, handrails, pergolas, sunbreakers and kitchens.</span><span class="ar">نقدم مجموعة متكاملة من الخدمات: الواجهات الزجاجية، الأبواب والشبابيك، البارتشن، الهاندريل، البرجولات، السن بريكر والمطابخ.</span></p>
   <div class="btns"><a href="app/" class="btn btn-primary"><span class="en">Calculate your cost</span><span class="ar">احسب تكلفة شبابيكك</span></a><a href="#services" class="btn btn-outline"><span class="en">Our services</span><span class="ar">خدماتنا</span></a>
   <a href="#contact" class="btn btn-outline"><span class="en">Request a quote</span><span class="ar">اطلب عرض سعر</span></a></div>
  </div>
+ <div class="ticker" aria-label="UOMAS services"><div class="ticker-track"><span><span class="en">Curtain walls</span><span class="ar">كيرتن وول</span></span><span><span class="en">Glass facades</span><span class="ar">واجهات زجاج</span></span><span><span class="en">Aluminium windows &amp; doors</span><span class="ar">شبابيك وأبواب ألومنيوم</span></span><span><span class="en">Sunbreakers</span><span class="ar">سن بريكر</span></span><span><span class="en">Pergolas</span><span class="ar">برجولات</span></span><span><span class="en">Glass handrails</span><span class="ar">هاندريل زجاج</span></span><span><span class="en">Partitions</span><span class="ar">بارتشن</span></span><span><span class="en">Skylights</span><span class="ar">سكاي لايت</span></span><span><span class="en">Kitchens</span><span class="ar">مطابخ</span></span><span><span class="en">Own factory</span><span class="ar">مصنع خاص</span></span><span><span class="en">Technical office &amp; shop drawings</span><span class="ar">مكتب فني وشوب دروينج</span></span><span><span class="en">Since 2007</span><span class="ar">منذ 2007</span></span><span><span class="en">Curtain walls</span><span class="ar">كيرتن وول</span></span><span><span class="en">Glass facades</span><span class="ar">واجهات زجاج</span></span><span><span class="en">Aluminium windows &amp; doors</span><span class="ar">شبابيك وأبواب ألومنيوم</span></span><span><span class="en">Sunbreakers</span><span class="ar">سن بريكر</span></span><span><span class="en">Pergolas</span><span class="ar">برجولات</span></span><span><span class="en">Glass handrails</span><span class="ar">هاندريل زجاج</span></span><span><span class="en">Partitions</span><span class="ar">بارتشن</span></span><span><span class="en">Skylights</span><span class="ar">سكاي لايت</span></span><span><span class="en">Kitchens</span><span class="ar">مطابخ</span></span><span><span class="en">Own factory</span><span class="ar">مصنع خاص</span></span><span><span class="en">Technical office &amp; shop drawings</span><span class="ar">مكتب فني وشوب دروينج</span></span><span><span class="en">Since 2007</span><span class="ar">منذ 2007</span></span></div></div>
  <div class="hero-strip"><div class="container"><span><i class="fa fa-calendar-check-o"></i><span class="en">Since 2007</span><span class="ar">منذ 2007</span></span><span><i class="fa fa-building-o"></i><span class="en">Facades &amp; curtain walls</span><span class="ar">واجهات وكيرتن وول</span></span><span><i class="fa fa-cogs"></i><span class="en">Own factory &amp; technical office</span><span class="ar">مصنع ومكتب فني</span></span><span><i class="fa fa-phone"></i><a class="num" href="tel:+201221983803">01221983803</a></span></div></div>
 </section>
 
@@ -330,6 +336,26 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}
 .address-contact a,.address-contact .v{color:var(--t)}
 .num{direction:ltr;unicode-bidi:isolate}
 </style>
+<style>
+.reviews{background:#0b0c0d;color:#cfd5d1}
+.reviews .section-title{color:#fff}
+.rv-avg{display:flex;align-items:center;justify-content:center;gap:14px;margin:-30px 0 40px;font:700 18px Raleway,Cairo,sans-serif;color:#fff}
+.rv-avg b{font-size:44px;color:var(--g);line-height:1}
+.stars{color:#f5b301;letter-spacing:2px;font-size:20px}
+.stars .off{color:#3a3d40}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.rv-card{background:#15181a;border:1px solid #23272a;border-top:3px solid var(--g);padding:24px 22px;border-radius:4px}
+.rv-card p{margin:12px 0 16px;font-size:15px;line-height:1.8;color:#e3e7e4}
+.rv-card footer{font:600 13px Raleway,Cairo,sans-serif;color:#8d9590}
+</style>
+<section class="section reviews" id="reviews" hidden>
+ <div class="container">
+  <div class="title-area"><span class="section-sub"><span class="en">Testimonials</span><span class="ar">آراء العملاء</span></span><h2 class="section-title"><span class="en">What our clients say</span><span class="ar">عملاؤنا بيقولوا إيه</span></h2></div>
+  <div class="rv-avg" id="rvAvg"></div>
+  <div class="rv-grid" id="rvGrid"></div>
+ </div>
+</section>
+
 <section class="section" id="contact">
  <div class="container">
   <div class="title-area"><h2 class="section-title"><span class="en">Contact us</span><span class="ar">اتصل بنا</span></h2></div>
@@ -421,7 +447,7 @@ const F=[['117 buildings','117 مبنى'],['Buildings & villas','عمارات و
 document.getElementById('team').innerHTML=P.map((p,i)=>`<div class="team-member"><div class="member-thumb">${p[0]?`<img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy">`:`<span class="ph"><img src="img/logo.png" alt=""><span class="en">${p[1]}</span><span class="ar">${p[2]}</span></span>`}<span class="fig"><span class="en">${F[i][0]}</span><span class="ar">${F[i][1]}</span></span></div><div class="member-info"><h5 class="member-name"><span class="en">${p[1]}</span><span class="ar">${p[2]}</span></h5><span class="member-position"><span class="en">${p[3]}</span><span class="ar">${p[4]}</span></span><span class="member-loc"><i class="fa fa-map-marker"></i><span class="en">${p[5]}</span><span class="ar">${p[6]}</span></span></div></div>`).join('');
 
 const bgs=[...document.querySelectorAll('.hero .bg')];let h=0;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{bgs[h].classList.remove('show');h=(h+1)%bgs.length;bgs[h].classList.add('show')},6000);
+if(bgs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{bgs[h].classList.remove('show');h=(h+1)%bgs.length;bgs[h].classList.add('show')},6000);
 
 const cnts=[...document.querySelectorAll('.cnt')];let done=false;
 const run=()=>{if(done)return;done=true;cnts.forEach(c=>{const to=+c.dataset.to,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);c.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
@@ -442,6 +468,17 @@ cf.addEventListener('submit',e=>{e.preventDefault();
  const t=`${isAr()?'الاسم':'Name'}: ${cf.n.value}\n${isAr()?'التليفون':'Phone'}: ${cf.p.value}\n${cf.m.value}`;
  wa.href='https://wa.me/201221983803?text='+encodeURIComponent(t);wa.classList.add('on');wa.focus();});
 }
+
+// آراء العملاء: only what the owner published in the program; hidden while there is none
+(function(){const sec=document.getElementById('reviews');if(!sec||!window.fetch)return;
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=n=>'<span class="stars">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span></span>';
+fetch('https://factory.uomas.app/api/public/reviews').then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!d.count)return;
+ const list=d.reviews.filter(r=>r.stars>=1&&r.stars<=5).slice(0,6);if(!list.length)return;
+ document.getElementById('rvAvg').innerHTML=`<b>${esc(d.average)}</b>${st(Math.round(d.average))}<span><span class="en">${d.count} reviews</span><span class="ar">${d.count} تقييم</span></span>`;
+ document.getElementById('rvGrid').innerHTML=list.map(r=>`<article class="rv-card">${st(r.stars)}${r.comment?`<p dir="auto">«${esc(r.comment)}»</p>`:'<p></p>'}<footer dir="auto">${esc(r.name)}${r.month?' · <span dir="ltr">'+esc(r.month)+'</span>':''}</footer></article>`).join('');
+ sec.hidden=false;}).catch(()=>{});})();
 </script>
 </body>
 </html>
