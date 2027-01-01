@@ -205,22 +205,52 @@ html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;f
 .cabin-tag{position:absolute;top:14px;inset-inline-start:14px;z-index:1;background:var(--g);color:#0b0c0d;font:800 12px Raleway,Cairo,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:6px 12px;border-radius:3px}
 .cabin-cap{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
 .cabin-cap h3{color:#fff;font-size:22px;margin:0 0 4px}.cabin-cap p{margin:0;font-size:14px;color:#dfe5e1}
-.cabin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cabin-grid a{display:block;overflow:hidden;border-radius:6px;background:#eee;aspect-ratio:3/4}
-.cabin-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.cabin-grid a:hover img{transform:scale(1.05)}
+.cabin-info{background:#0b0c0d;color:#dfe5e1;border-radius:6px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cabin-info h3{color:#fff;font-size:28px;margin:0}.cabin-info p{margin:0;font-size:16px;line-height:1.8}
+.cabin-info ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.cabin-info li:before{content:"\25C6";color:var(--g);margin-inline-end:10px;font-size:11px}
+.cabin-play{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--g);color:#0b0c0d;border:0;border-radius:40px;padding:10px 24px 10px 10px;font:800 15px Raleway,Cairo,sans-serif;cursor:pointer;margin-top:6px}
+.cabin-play i{width:40px;height:40px;border-radius:50%;background:#0b0c0d;display:grid;place-items:center}
+.cabin-play i:after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--g);margin-left:3px}
+.cabin-film .film-btn{position:absolute;top:50%;left:50%;z-index:2;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.cabin-film .film-btn:hover{transform:scale(1.08)}
+.cabin-film .film-btn:after{content:"";border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.strip{direction:ltr;overflow:hidden;margin:0 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip-track{display:flex;gap:10px;width:max-content;animation:strip 90s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes strip{to{transform:translateX(-50%)}}
+.strip button{flex:0 0 auto;width:190px;height:300px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:zoom-in;background:#ddd}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.strip button:hover img{transform:scale(1.06)}
+@media(max-width:600px){.strip button{width:140px;height:220px}.cabin-info{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}}
+.clb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;direction:ltr}
+.clb.on{display:flex}
+.clb img,.clb video{max-width:92vw;max-height:86vh;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.clb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;border-radius:50%;width:54px;height:54px;font:400 30px/54px Arial,sans-serif;text-align:center;padding:0}
+.clb button:hover{background:var(--g);color:#0b0c0d}
+.clb .clb-x{top:18px;right:18px;font-size:34px}
+.clb .clb-p{left:18px;top:50%;margin-top:-27px}.clb .clb-n{right:18px;top:50%;margin-top:-27px}
+.clb .clb-c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ccc;font:600 14px Raleway,sans-serif}
+@media(max-width:600px){.clb .clb-p{left:6px}.clb .clb-n{right:6px}.clb button{width:44px;height:44px;line-height:44px}}
 .soon{display:inline-block;margin-inline-start:8px;background:#0b0c0d;color:var(--g);font:800 11px Raleway,Cairo,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:3px;vertical-align:middle}
 </style>
 <section class="section" id="caravans">
  <div class="container">
   <div class="title-area"><span class="section-sub"><span class="en">Made in our factory</span><span class="ar">صناعة مصنع UOMAS</span></span><h2 class="section-title"><span class="en">Caravans</span><span class="ar">الكرفانات</span><span class="soon"><span class="en">Coming soon</span><span class="ar">قريباً</span></span></h2>
    <div class="section-desc"><span class="en">Steel-frame caravans with sandwich-panel walls for housing, offices and project sites — tailored to your use: size, doors and windows, electricity and finishing.</span><span class="ar">كرفانات بهيكل معدني وحوائط ساندوتش بانل للسكن والمكاتب ومواقع المشاريع، بنفصّلها حسب استخدامك: المقاس، الأبواب والشبابيك، الكهرباء، والتشطيب.</span></div></div>
+  <img class="car-hero" src="img/caravan-main.jpg" alt="UOMAS caravan" loading="lazy">
   <div class="cabin">
    <div class="cabin-film"><span class="cabin-tag"><span class="en">New</span><span class="ar">جديد</span></span>
     <video src="https://factory.uomas.app/static/site/cabin.mp4" poster="https://factory.uomas.app/static/site/cabin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="UOMAS cabin"></video>
-    <div class="cabin-cap"><h3><span class="en">The UOMAS Cabin</span><span class="ar">كابينة UOMAS</span></h3><p><span class="en">Our latest model, built and installed on our own farm: a glass gable front, wood-finish cladding and a deck for outdoor living.</span><span class="ar">أحدث موديلاتنا، اتصنع واتركب في مزرعتنا: واجهة زجاج كاملة، كسوة بتشطيب خشبي، وديك خارجي للجلسات.</span></p></div></div>
-   <div class="cabin-grid"><a href="https://factory.uomas.app/static/site/cabin-1.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-1.jpg" alt="UOMAS cabin 1" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-2.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-2.jpg" alt="UOMAS cabin 2" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-3.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-3.jpg" alt="UOMAS cabin 3" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-4.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-4.jpg" alt="UOMAS cabin 4" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-5.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-5.jpg" alt="UOMAS cabin 5" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-6.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-6.jpg" alt="UOMAS cabin 6" loading="lazy" width="478" height="850"></a></div>
+    <button class="film-btn" type="button" data-tour aria-label="Play the full video"></button></div>
+   <div class="cabin-info">
+    <h3><span class="en">The UOMAS Cabin</span><span class="ar">كابينة UOMAS</span></h3>
+    <p><span class="en">Our latest model, built and installed on our own farm.</span><span class="ar">أحدث موديلاتنا، اتصنع واتركب في مزرعتنا.</span></p>
+    <ul><li><span class="en">Full-height glass gable front</span><span class="ar">واجهة زجاج كاملة بالارتفاع</span></li><li><span class="en">Wood-finish cladding and an outdoor deck</span><span class="ar">كسوة بتشطيب خشبي وديك خارجي للجلسات</span></li><li><span class="en">Two floors with a lit wooden staircase</span><span class="ar">دورين بسلم خشب مضاء</span></li><li><span class="en">Upper floor overlooking the farm</span><span class="ar">دور علوي مطل على المزرعة</span></li></ul>
+    <button class="cabin-play" type="button" data-tour><i></i><span class="en">Watch the full video</span><span class="ar">شوف الفيديو كامل</span></button>
+   </div>
   </div>
+  <div class="strip" id="cabinStrip"><div class="strip-track"></div></div>
   <div class="car-grid">
    <div class="car-card"><div class="cc"><h4><span class="en">Ready-to-use caravans</span><span class="ar">كرفانات جاهزة للاستخدام</span></h4><div class="sz"><span><span class="en">Width</span><span class="ar">العرض</span> <bdi dir="ltr">3.6 m</bdi></span><span dir="ltr">3 m</span><span dir="ltr">6 m</span><span dir="ltr">9 m</span><span dir="ltr">12 m</span></div><p><span class="en">Fully equipped for living or office use — ideal for project sites, offices and guard rooms.</span><span class="ar">مجهّزة بالكامل للاستخدام السكني أو المكتبي، مثالية لمواقع المشاريع والمكاتب وغرف المراقبة.</span></p></div></div>
    <div class="car-card"><div class="cc"><h4><span class="en">Flat-pack caravans</span><span class="ar">كرفانات قابلة للفك والتركيب</span></h4><div class="sz"><span><span class="en">Width</span><span class="ar">العرض</span> <bdi dir="ltr">3.6 m</bdi></span><span dir="ltr">3 m</span><span dir="ltr">6 m</span><span dir="ltr">9 m</span><span dir="ltr">12 m</span></div><p><span class="en">Made in the factory and assembled easily on site — suited to fast transport and temporary projects.</span><span class="ar">تُصنع بالمصنع وتُجمّع بسهولة في الموقع، مناسبة للنقل السريع والمشاريع المؤقتة.</span></p></div></div>
@@ -496,6 +526,28 @@ fetch('https://factory.uomas.app/api/public/reviews').then(r=>r.ok?r.json():null
  document.getElementById('rvAvg').innerHTML=`<b>${esc(d.average)}</b>${st(Math.round(d.average))}<span><span class="en">${d.count} reviews</span><span class="ar">${d.count} تقييم</span></span>`;
  document.getElementById('rvGrid').innerHTML=list.map(r=>`<article class="rv-card">${st(r.stars)}${r.comment?`<p dir="auto">«${esc(r.comment)}»</p>`:'<p></p>'}<footer dir="auto">${esc(r.name)}${r.month?' · <span dir="ltr">'+esc(r.month)+'</span>':''}</footer></article>`).join('');
  sec.hidden=false;}).catch(()=>{});})();
+</script>
+<div class="clb" id="cabinLb" role="dialog" aria-modal="true" aria-label="UOMAS cabin"><img alt=""><video controls playsinline preload="none"></video><button class="clb-x" type="button" aria-label="Close">&times;</button><button class="clb-p" type="button" aria-label="Previous">&#8249;</button><button class="clb-n" type="button" aria-label="Next">&#8250;</button><div class="clb-c"></div></div>
+<script>
+(function(){
+ var B='https://factory.uomas.app/static/site/',N=23,P=[],i;
+ for(i=1;i<=N;i++)P.push(B+'cabin-g'+(i<10?'0':'')+i+'.jpg');
+ var tr=document.querySelector('#cabinStrip .strip-track');if(!tr)return;
+ for(var r=0;r<2;r++)P.forEach(function(u,k){var b=document.createElement('button');b.type='button';b.setAttribute('data-i',k);b.setAttribute('aria-label','Photo '+(k+1));if(r)b.setAttribute('aria-hidden','true'),b.tabIndex=-1;var im=document.createElement('img');im.src=u;im.alt='UOMAS cabin '+(k+1);im.loading='lazy';im.width=478;im.height=850;b.appendChild(im);tr.appendChild(b);});
+ var lb=document.getElementById('cabinLb'),img=lb.querySelector('img'),vid=lb.querySelector('video'),c=lb.querySelector('.clb-c'),pv=lb.querySelector('.clb-p'),nx=lb.querySelector('.clb-n'),cur=0,mode='';
+ function show(k){cur=(k+N)%N;mode='img';vid.pause();vid.style.display='none';img.style.display='';img.src=P[cur];pv.style.display=nx.style.display='';c.textContent=(cur+1)+' / '+N;open();}
+ function tour(){mode='vid';img.style.display='none';pv.style.display=nx.style.display='none';vid.style.display='';if(!vid.src)vid.src=B+'cabin-tour.mp4';vid.poster=B+'cabin-poster.jpg';c.textContent='';open();var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+ function open(){lb.classList.add('on');document.documentElement.style.overflow='hidden';}
+ function close(){lb.classList.remove('on');vid.pause();document.documentElement.style.overflow='';}
+ tr.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)show(+b.getAttribute('data-i'));});
+ document.querySelectorAll('[data-tour]').forEach(function(b){b.addEventListener('click',tour);});
+ pv.addEventListener('click',function(){show(cur-1);});nx.addEventListener('click',function(){show(cur+1);});
+ lb.querySelector('.clb-x').addEventListener('click',close);
+ lb.addEventListener('click',function(e){if(e.target===lb)close();});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(mode==='img'&&e.key==='ArrowLeft')show(cur-1);else if(mode==='img'&&e.key==='ArrowRight')show(cur+1);});
+ var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+ lb.addEventListener('touchend',function(e){if(x0===null||mode!=='img')return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(cur+(d<0?1:-1));x0=null;},{passive:true});
+})();
 </script>
 </body>
 </html>
