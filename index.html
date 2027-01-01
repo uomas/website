@@ -205,8 +205,11 @@ html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;f
 .cabin-tag{position:absolute;top:14px;inset-inline-start:14px;z-index:1;background:var(--g);color:#0b0c0d;font:800 12px Raleway,Cairo,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:6px 12px;border-radius:3px}
 .cabin-cap{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
 .cabin-cap h3{color:#fff;font-size:22px;margin:0 0 4px}.cabin-cap p{margin:0;font-size:14px;color:#dfe5e1}
-.cabin-info{background:#0b0c0d;color:#dfe5e1;border-radius:6px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.cabin-info h3{color:#fff;font-size:28px;margin:0}.cabin-info p{margin:0;font-size:16px;line-height:1.8}
+.cabin-info{background:#0b0c0d;color:#dfe5e1;border-radius:6px;padding:34px 30px;position:relative;overflow:hidden;padding-right:max(30px,52%);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cabin-info>*{position:relative;z-index:1}
+.cabin-info:before{content:"";position:absolute;top:0;bottom:0;right:0;width:64%;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,12,13,.55),rgba(11,12,13,.1) 60%,rgba(11,12,13,0)),url(https://factory.uomas.app/static/site/cabin-g01.jpg) center 40%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 22%,rgba(0,0,0,.85) 48%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 22%,rgba(0,0,0,.85) 48%,#000 70%)}
+@media(max-width:600px){.cabin-info{padding-right:20px}.cabin-info:before{width:100%;opacity:.45}}
+.cabin-info h3{font-size:30px;margin:0;color:#c9cfd3;background:linear-gradient(90deg,#f4f6f7 0%,#aeb6bc 55%,#6f787f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}.cabin-info p{margin:0;font-size:16px;line-height:1.8}
 .cabin-info ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.cabin-info li:before{content:"\25C6";color:var(--g);margin-inline-end:10px;font-size:11px}
 .cabin-play{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--g);color:#0b0c0d;border:0;border-radius:40px;padding:10px 24px 10px 10px;font:800 15px Raleway,Cairo,sans-serif;cursor:pointer;margin-top:6px}
 .cabin-play i{width:40px;height:40px;border-radius:50%;background:#0b0c0d;display:grid;place-items:center}
@@ -244,9 +247,9 @@ html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;f
     <video src="https://factory.uomas.app/static/site/cabin.mp4" poster="https://factory.uomas.app/static/site/cabin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="UOMAS cabin"></video>
     <button class="film-btn" type="button" data-tour aria-label="Play the full video"></button></div>
    <div class="cabin-info">
-    <h3><span class="en">The UOMAS Cabin</span><span class="ar">كابينة UOMAS</span></h3>
+    <h3 dir="ltr">The UOMAS Cabin</h3>
     <p><span class="en">Our latest model, built and installed on our own farm.</span><span class="ar">أحدث موديلاتنا، اتصنع واتركب في مزرعتنا.</span></p>
-    <ul><li><span class="en">Full-height glass gable front</span><span class="ar">واجهة زجاج كاملة بالارتفاع</span></li><li><span class="en">Wood-finish cladding and an outdoor deck</span><span class="ar">كسوة بتشطيب خشبي وديك خارجي للجلسات</span></li><li><span class="en">Two floors with a lit wooden staircase</span><span class="ar">دورين بسلم خشب مضاء</span></li><li><span class="en">Upper floor overlooking the farm</span><span class="ar">دور علوي مطل على المزرعة</span></li></ul>
+    <ul><li><span class="en">Full-height glass gable front</span><span class="ar">واجهة زجاج كاملة بالارتفاع</span></li><li><span class="en">Wood cladding and an outdoor deck</span><span class="ar">كسوة خشبي وديك للجلسات</span></li><li><span class="en">Two floors with a lit wooden staircase</span><span class="ar">دورين بسلم خشب مضاء</span></li><li><span class="en">Upper floor overlooking the farm</span><span class="ar">دور علوي مطل على المزرعة</span></li></ul>
     <button class="cabin-play" type="button" data-tour><i></i><span class="en">Watch the full video</span><span class="ar">شوف الفيديو كامل</span></button>
    </div>
   </div>
