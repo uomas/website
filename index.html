@@ -198,12 +198,29 @@ html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;f
 .car-feat i{font-size:30px;color:var(--g);margin-bottom:8px}
 .car-feat b{display:block;margin-bottom:4px}
 .car-cta{text-align:center;margin-top:34px}
+.cabin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:stretch;margin:0 0 34px}
+@media(max-width:900px){.cabin{grid-template-columns:1fr}}
+.cabin-film{position:relative;background:#0b0c0d;border-radius:6px;overflow:hidden;min-height:420px}
+.cabin-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cabin-tag{position:absolute;top:14px;inset-inline-start:14px;z-index:1;background:var(--g);color:#0b0c0d;font:800 12px Raleway,Cairo,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:6px 12px;border-radius:3px}
+.cabin-cap{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.cabin-cap h3{color:#fff;font-size:22px;margin:0 0 4px}.cabin-cap p{margin:0;font-size:14px;color:#dfe5e1}
+.cabin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cabin-grid a{display:block;overflow:hidden;border-radius:6px;background:#eee;aspect-ratio:3/4}
+.cabin-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cabin-grid a:hover img{transform:scale(1.05)}
+.soon{display:inline-block;margin-inline-start:8px;background:#0b0c0d;color:var(--g);font:800 11px Raleway,Cairo,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:3px;vertical-align:middle}
 </style>
 <section class="section" id="caravans">
  <div class="container">
-  <div class="title-area"><span class="section-sub"><span class="en">Made in our factory</span><span class="ar">صناعة مصنع UOMAS</span></span><h2 class="section-title"><span class="en">Caravans</span><span class="ar">الكرفانات</span></h2>
+  <div class="title-area"><span class="section-sub"><span class="en">Made in our factory</span><span class="ar">صناعة مصنع UOMAS</span></span><h2 class="section-title"><span class="en">Caravans</span><span class="ar">الكرفانات</span><span class="soon"><span class="en">Coming soon</span><span class="ar">قريباً</span></span></h2>
    <div class="section-desc"><span class="en">Steel-frame caravans with sandwich-panel walls for housing, offices and project sites — tailored to your use: size, doors and windows, electricity and finishing.</span><span class="ar">كرفانات بهيكل معدني وحوائط ساندوتش بانل للسكن والمكاتب ومواقع المشاريع، بنفصّلها حسب استخدامك: المقاس، الأبواب والشبابيك، الكهرباء، والتشطيب.</span></div></div>
-  <img class="car-hero" src="img/caravan-main.jpg" alt="كرفان UOMAS" loading="lazy">
+  <div class="cabin">
+   <div class="cabin-film"><span class="cabin-tag"><span class="en">New</span><span class="ar">جديد</span></span>
+    <video src="https://factory.uomas.app/static/site/cabin.mp4" poster="https://factory.uomas.app/static/site/cabin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="UOMAS cabin"></video>
+    <div class="cabin-cap"><h3><span class="en">The UOMAS Cabin</span><span class="ar">كابينة UOMAS</span></h3><p><span class="en">Our latest model, built and installed on our own farm: a glass gable front, wood-finish cladding and a deck for outdoor living.</span><span class="ar">أحدث موديلاتنا، اتصنع واتركب في مزرعتنا: واجهة زجاج كاملة، كسوة بتشطيب خشبي، وديك خارجي للجلسات.</span></p></div></div>
+   <div class="cabin-grid"><a href="https://factory.uomas.app/static/site/cabin-1.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-1.jpg" alt="UOMAS cabin 1" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-2.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-2.jpg" alt="UOMAS cabin 2" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-3.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-3.jpg" alt="UOMAS cabin 3" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-4.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-4.jpg" alt="UOMAS cabin 4" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-5.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-5.jpg" alt="UOMAS cabin 5" loading="lazy" width="478" height="850"></a><a href="https://factory.uomas.app/static/site/cabin-6.jpg" target="_blank" rel="noopener"><img src="https://factory.uomas.app/static/site/cabin-6.jpg" alt="UOMAS cabin 6" loading="lazy" width="478" height="850"></a></div>
+  </div>
   <div class="car-grid">
    <div class="car-card"><div class="cc"><h4><span class="en">Ready-to-use caravans</span><span class="ar">كرفانات جاهزة للاستخدام</span></h4><div class="sz"><span><span class="en">Width</span><span class="ar">العرض</span> <bdi dir="ltr">3.6 m</bdi></span><span dir="ltr">3 m</span><span dir="ltr">6 m</span><span dir="ltr">9 m</span><span dir="ltr">12 m</span></div><p><span class="en">Fully equipped for living or office use — ideal for project sites, offices and guard rooms.</span><span class="ar">مجهّزة بالكامل للاستخدام السكني أو المكتبي، مثالية لمواقع المشاريع والمكاتب وغرف المراقبة.</span></p></div></div>
    <div class="car-card"><div class="cc"><h4><span class="en">Flat-pack caravans</span><span class="ar">كرفانات قابلة للفك والتركيب</span></h4><div class="sz"><span><span class="en">Width</span><span class="ar">العرض</span> <bdi dir="ltr">3.6 m</bdi></span><span dir="ltr">3 m</span><span dir="ltr">6 m</span><span dir="ltr">9 m</span><span dir="ltr">12 m</span></div><p><span class="en">Made in the factory and assembled easily on site — suited to fast transport and temporary projects.</span><span class="ar">تُصنع بالمصنع وتُجمّع بسهولة في الموقع، مناسبة للنقل السريع والمشاريع المؤقتة.</span></p></div></div>
@@ -215,7 +232,7 @@ html[lang=ar] .ticker-track>span{font-family:Cairo,sans-serif;letter-spacing:0;f
    <div><i class="fa fa-pencil-square-o"></i><b><span class="en">Custom design</span><span class="ar">تصميم حسب الطلب</span></b><span class="en">Layout to suit each use</span><span class="ar">تقسيم يناسب كل استخدام</span></div>
    <div><i class="fa fa-sun-o"></i><b>Noor Box</b><span class="en">Built-in solar power unit</span><span class="ar">وحدة طاقة شمسية داخل الكرفان</span></div>
   </div>
-  <div class="car-cta"><a class="btn btn-primary" href="app/#caravan"><span class="en">Request a caravan quote</span><span class="ar">اطلب عرض سعر كرفان</span></a></div>
+  <div class="car-cta"><a class="btn btn-primary" href="#contact"><span class="en">Coming soon — contact us</span><span class="ar">قريباً — تواصل معنا</span></a></div>
  </div>
 </section>
 
