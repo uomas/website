@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>يوماس — احسب تكلفة شبابيكك</title>
-<meta name="description" content="تطبيق يوماس للألومنيوم والزجاج: ارسم شبابيكك وأبوابك واعرف التكلفة المبدئية، واطلب رفع مقاسات أو صيانة.">
+<title>UOMAS — احسب تكلفة شبابيكك</title>
+<meta name="description" content="تطبيق UOMAS للألومنيوم والزجاج: ارسم شبابيكك وأبوابك واعرف التكلفة المبدئية، واطلب رفع مقاسات أو صيانة.">
 <meta name="theme-color" content="#1d2422">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="يوماس">
+<meta name="apple-mobile-web-app-title" content="UOMAS">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ h2{font-size:18px;margin:18px 0 8px}
 </style>
 </head>
 <body>
-<div id="intro" class="hidden" aria-label="فيديو يوماس">
+<div id="intro" class="hidden" aria-label="فيديو UOMAS">
  <video id="introBg" src="intro.mp4" poster="intro.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
  <video id="introV" src="intro.mp4" poster="intro.jpg" muted playsinline preload="auto"></video>
  <div class="ib"><button type="button" class="snd" id="introSnd">🔊 شغّل الصوت</button><button type="button" class="skip" id="introSkip">ادخل على التطبيق ←</button></div>
@@ -157,8 +157,8 @@ h2{font-size:18px;margin:18px 0 8px}
 <header class="top">
  <button type="button" id="back" aria-label="رجوع" class="hidden">→</button>
  <img src="../img/logo.png" alt="UOMAS">
- <div class="t" id="ttl">يوماس للألومنيوم والزجاج</div>
- <a href="https://www.uomas.app" aria-label="موقع يوماس" style="color:#fff;font-size:13px;text-decoration:none">الموقع</a>
+ <div class="t" id="ttl">UOMAS للألومنيوم والزجاج</div>
+ <a href="https://www.uomas.app" aria-label="موقع UOMAS" style="color:#fff;font-size:13px;text-decoration:none">الموقع</a>
 </header>
 
 <main class="wrap">
@@ -257,8 +257,8 @@ h2{font-size:18px;margin:18px 0 8px}
 <!-- CARAVANS -->
 <section id="v-caravan" class="hidden">
  <h1>الكرفانات</h1>
- <p class="sub">بنصنع في مصنع يوماس كرفانات بهيكل معدني وألواح ساندوتش بانل، للسكن والمكاتب ومواقع المشاريع. بنفصّل الكرفان على حسب استخدامك: المقاس، الأبواب والشبابيك، الكهربا، والتشطيب.</p>
- <img class="car-hero" src="../img/caravan-main.jpg" alt="كرفان يوماس">
+ <p class="sub">بنصنع في مصنع UOMAS كرفانات بهيكل معدني وألواح ساندوتش بانل، للسكن والمكاتب ومواقع المشاريع. بنفصّل الكرفان على حسب استخدامك: المقاس، الأبواب والشبابيك، الكهربا، والتشطيب.</p>
+ <img class="car-hero" src="../img/caravan-main.jpg" alt="كرفان UOMAS">
  <div class="car-types">
   <div class="car"><div class="cb"><h3>1 · كرفان جاهز للاستخدام</h3>
    <div class="sz"><span>العرض 3.6 م</span><span>3 م</span><span>6 م</span><span>9 م</span><span>12 م</span></div>
@@ -298,7 +298,7 @@ h2{font-size:18px;margin:18px 0 8px}
 <!-- GALLERY -->
 <section id="v-gallery" class="hidden">
  <h1>شغلنا</h1>
- <p class="sub">من مشاريع يوماس. وفيه أكتر على <a href="https://www.uomas.app/#projects">الموقع</a>.</p>
+ <p class="sub">من مشاريع UOMAS. وفيه أكتر على <a href="https://www.uomas.app/#projects">الموقع</a>.</p>
  <div class="gal" id="gal"></div>
 </section>
 
@@ -435,7 +435,7 @@ function show(v) {
   $('v-gallery').classList.toggle('hidden', v !== 'gallery');
   $('v-track').classList.toggle('hidden', v !== 'track');
   $('back').classList.toggle('hidden', v === 'home');
-  $('ttl').textContent = {home: 'يوماس للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا', track: 'تابع طلبك', caravan: 'الكرفانات', caravanReq: 'عرض سعر كرفان'}[v];
+  $('ttl').textContent = {home: 'UOMAS للألومنيوم والزجاج', est: 'احسب التكلفة', measure: 'رفع مقاسات', maint: 'صيانة', gallery: 'شغلنا', track: 'تابع طلبك', caravan: 'الكرفانات', caravanReq: 'عرض سعر كرفان'}[v];
   if (v === 'est') goStep(step);
   if (v === 'measure' || v === 'maint' || v === 'caravanReq') setupReq(v);
   if (v === 'gallery') loadGallery();
@@ -562,7 +562,7 @@ function quoteText() {
   const lines = S.items.map((it) => { const s = shapeOf(it.shape), sy = sysById(S.sys[s.kind]), r = lineRange(it);
     return `• ${s.ar} ${it.w}×${it.h} سم × ${it.count}${sy ? ' — ' + sy.title : ''}${r ? ` — ${fmt(r[0])}–${fmt(r[1])} ج` : ''}`; });
   const g = C.glass.find((x) => x.id === S.glass), c = C.colors.find((x) => x.id === S.color);
-  return `عرض سعر مبدئي — يوماس\n${lines.join('\n')}\n${g ? 'الزجاج: ' + g.name + '\n' : ''}${c ? 'اللون: ' + c.name + ' (' + c.code + ')\n' : ''}${t.any ? `الإجمالي المبدئي: ${fmt(t.lo)} – ${fmt(t.hi)} جنيه` : 'السعر بعد المعاينة'}\n(السعر النهائي بعد المعاينة ورفع المقاسات)`;
+  return `عرض سعر مبدئي — UOMAS\n${lines.join('\n')}\n${g ? 'الزجاج: ' + g.name + '\n' : ''}${c ? 'اللون: ' + c.name + ' (' + c.code + ')\n' : ''}${t.any ? `الإجمالي المبدئي: ${fmt(t.lo)} – ${fmt(t.hi)} جنيه` : 'السعر بعد المعاينة'}\n(السعر النهائي بعد المعاينة ورفع المقاسات)`;
 }
 function renderQuote() {
   const t = totals(), g = C.glass.find((x) => x.id === S.glass), c = C.colors.find((x) => x.id === S.color);
@@ -575,7 +575,7 @@ function renderQuote() {
     <table class="qt"><thead><tr><th>#</th><th>البند</th><th class="n">المقاس (سم)</th><th class="n">العدد</th><th class="n">م²</th><th class="n">مبدئي (جنيه)</th></tr></thead>
     <tbody>${rows}</tbody>
     <tfoot><tr><td colspan="5">الإجمالي المبدئي</td><td class="n">${t.any ? `${fmt(t.lo)} – ${fmt(t.hi)}${t.missing ? ' +' : ''}` : 'بعد المعاينة'}</td></tr></tfoot></table>
-    <div class="qfoot">• ده سعر <b>مبدئي</b> من أسعار يوماس${C.prices_updated ? ` (محدثة <span class="num">${esc(C.prices_updated)}</span>)` : ''}، والسعر النهائي بيتحدد بعد المعاينة ورفع المقاسات في الموقع.<br>• الأسعار شاملة الألومنيوم بالدهان والزجاج والإكسسوار والتركيب، إلا لو اتقال غير كده في المعاينة.<br>• يوماس للألومنيوم والزجاج والواجهات · كمبوند الخمائل، عمارة 134، الشيخ زايد · <span class="num">01221983803</span> · info@uomas.app</div>`;
+    <div class="qfoot">• ده سعر <b>مبدئي</b> من أسعار UOMAS${C.prices_updated ? ` (محدثة <span class="num">${esc(C.prices_updated)}</span>)` : ''}، والسعر النهائي بيتحدد بعد المعاينة ورفع المقاسات في الموقع.<br>• الأسعار شاملة الألومنيوم بالدهان والزجاج والإكسسوار والتركيب، إلا لو اتقال غير كده في المعاينة.<br>• UOMAS للألومنيوم والزجاج والواجهات · كمبوند الخمائل، عمارة 134، الشيخ زايد · <span class="num">01221983803</span> · info@uomas.app</div>`;
   $('shareWa').href = 'https://wa.me/201221983803?text=' + encodeURIComponent(quoteText());
 }
 $('print').onclick = () => { try { window.print(); } catch (e) {} };
@@ -588,7 +588,7 @@ function setupReq(v) {
   const car = reqKind === 'caravan';
   $('carBox').classList.toggle('hidden', !car); $('dayBox').classList.toggle('hidden', car);
   $('reqTitle').textContent = v === 'maint' ? 'اطلب صيانة' : car ? 'اطلب عرض سعر كرفان' : 'اطلب معاينة ورفع مقاسات';
-  $('reqSub').textContent = car ? 'اختار نوع الكرفان ومقاسه وهتستخدمه في إيه، وسيتواصل معك فريق يوماس بعرض السعر.' : v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وسيتواصل معك فريق يوماس لتحديد موعد.' : 'فني يوماس هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وسيتواصل معك فريق يوماس للتأكيد.';
+  $('reqSub').textContent = car ? 'اختار نوع الكرفان ومقاسه وهتستخدمه في إيه، وسيتواصل معك فريق UOMAS بعرض السعر.' : v === 'maint' ? 'اكتب المشكلة باختصار وصوّرها، وسيتواصل معك فريق UOMAS لتحديد موعد.' : 'فني UOMAS هيجيلك يقيس ويقولك السعر النهائي. اختار اليوم والوقت اللي يناسبوك، وسيتواصل معك فريق UOMAS للتأكيد.';
   $('rNoteLbl').textContent = v === 'maint' ? 'المشكلة إيه؟' : car ? 'أي تفاصيل تانية (تقسيم، حمام، مطبخ، تكييف…)' : 'ملاحظات (اختياري)';
   $('rPhotosLbl').textContent = car ? 'صورة المكان أو كرفان عاجبك (اختياري)' : v === 'maint' ? 'صوّر المشكلة (لحد 3 صور) — بتساعد الفني يجيب معاه اللي محتاجه' : 'صور المكان (اختياري، لحد 3)';
   photos = []; renderPhotos();
@@ -620,7 +620,7 @@ $('reqForm').onsubmit = async (e) => {
     try { localStorage.setItem(KEY + '-last', JSON.stringify({ref: j.ref, phone})); } catch (er) {}
     $('reqForm').classList.add('hidden');
     $('reqOk').classList.remove('hidden');
-    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>سيتواصل معك فريق يوماس على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' && !photos.length ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">إرسال صورة المشكلة عبر واتساب</a>` : reqKind === 'maintenance' ? '' : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="track">تابع طلبك</button></p><p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
+    $('reqOk').innerHTML = `<h2 style="margin-top:0">✔ وصلنا طلبك رقم #${esc(j.ref)}</h2><p>سيتواصل معك فريق UOMAS على <span class="num">${esc(phone)}</span> في أقرب وقت نأكد معاك الميعاد.</p>${reqKind === 'maintenance' && !photos.length ? `<a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('طلب صيانة رقم #' + j.ref + ' — صورة المشكلة:')}">إرسال صورة المشكلة عبر واتساب</a>` : reqKind === 'maintenance' ? '' : (S.items.length ? `<button class="btn block" type="button" data-go="est">شوف عرض السعر برقم الطلب</button>` : '')}<p><button class="btn ghost block" type="button" data-go="track">تابع طلبك</button></p><p><button class="btn ghost block" type="button" data-go="home">الرئيسية</button></p>`;
     if (reqKind === 'measure' && S.items.length) step = 4;
   } catch (er) {
     $('reqErr').innerHTML = `ماقدرناش نبعت الطلب دلوقتي. يرجى التواصل مع خدمة العملاء عبر واتساب: <a href="https://wa.me/201221983803?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">0122 198 3803</a>`;
@@ -710,10 +710,10 @@ $('trForm').onsubmit = async (e) => {
     let line;
     if (j.status === 'cancelled') line = '<p class="big">تم إلغاء الطلب</p><p>لطلب جديد أو لأي استفسار، يرجى التواصل مع خدمة العملاء.</p>';
     else if (j.status === 'booked') line = `<p class="big">موعد زيارة الفني: ${when(j.booked_at)}</p><p>إذا كان الموعد غير مناسب، يرجى التواصل مع خدمة العملاء لتعديله.</p>`;
-    else if (j.status === 'done') line = '<p class="big">تم التنفيذ ✔</p><p>شكرًا لاختياركم يوماس.</p>';
-    else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}سيتواصل معك فريق يوماس لتأكيد الموعد.</p>`;
+    else if (j.status === 'done') line = '<p class="big">تم التنفيذ ✔</p><p>شكرًا لاختياركم UOMAS.</p>';
+    else line = `<p class="big">${esc(j.status_ar)}</p><p>${j.asked_day ? `طلبت المعاينة ${when(j.asked_day)} ${esc(j.asked_slot)}. ` : ''}سيتواصل معك فريق UOMAS لتأكيد الموعد.</p>`;
     $('trOut').innerHTML = `<h2 style="margin-top:0">طلب #${esc(j.ref)} · ${esc(j.kind)}</h2>${j.status === 'cancelled' ? '' : `<div class="track">${steps}</div>`}${line}
-      ${j.quote_total ? `<div class="quote"><p class="q-h">عرض السعر من يوماس</p><p class="q-t"><span class="num">${fmt(+j.quote_total)}</span> جنيه</p><p class="sub" style="margin:0 0 8px">${esc(j.quote_note || 'شاملة الضرائب')}</p>
+      ${j.quote_total ? `<div class="quote"><p class="q-h">عرض السعر من UOMAS</p><p class="q-t"><span class="num">${fmt(+j.quote_total)}</span> جنيه</p><p class="sub" style="margin:0 0 8px">${esc(j.quote_note || 'شاملة الضرائب')}</p>
         ${(j.quote_lines || []).length ? `<table class="q-l"><thead><tr><th>البند</th><th>المقاس</th><th>عدد</th><th>السعر</th></tr></thead><tbody>${j.quote_lines.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.w)}×${esc(x.h)}</td><td class="num">${esc(x.count)}</td><td class="num">${x.total ? fmt(+x.total) : '—'}</td></tr>`).join('')}</tbody></table>` : ''}
         <a class="btn block" target="_blank" rel="noopener" href="https://wa.me/201221983803?text=${encodeURIComponent('أؤكد الموافقة على عرض السعر للطلب رقم #' + j.ref)}">تأكيد الموافقة على عرض السعر</a></div>`
       : j.estimate_min ? `<p class="sub">السعر المبدئي اللي شفته: <span class="num">${fmt(+j.estimate_min)} – ${fmt(+j.estimate_max)}</span> جنيه (النهائي بعد المعاينة)</p>` : ''}
